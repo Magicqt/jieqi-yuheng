@@ -2,691 +2,695 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>节气玉衡 · 2027 丁未</title>
+<script src="spring_data.js"></script>
 <style>
-  :root {
-    /* 墨蓝夜宣 · 素绢 · 鎏金 · 一处朱砂 */
-    --night: #070e1a;
-    --night-2: #0b1626;
-    --silk: #efe7d4;
-    --silk-dim: #b9c2cf;
-    --silk-faint: #8695a9;
-    --gold: #e4c68e;
-    --gold-dim: #a98b56;
-    --hairline: rgba(216, 180, 110, .22);
-    --hairline-soft: rgba(216, 180, 110, .12);
-    --cinnabar: #b33a2b;
-    --jade: #7f9b8e;
-    --kai: "KaiTi", "STKaiti", "楷体", "华文楷体", "FangSong", "仿宋", serif;
-    --latin: "Times New Roman", Georgia, serif;
-    --ease: cubic-bezier(.22, .8, .22, 1);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    min-height: 100vh;
-    background:
-      radial-gradient(ellipse 70% 48% at 50% 0%, rgba(58, 92, 142, .18), transparent 74%),
-      radial-gradient(ellipse 60% 34% at 50% 100%, rgba(127, 155, 142, .06), transparent 76%),
-      linear-gradient(180deg, #060c17 0%, var(--night) 46%, #050a13 100%);
-    color: var(--silk);
-    font-family: var(--kai);
-    font-size: 17px;
-    line-height: 1.95;
-    overflow-x: hidden;
-  }
-  /* 极淡绢纹：低透明度质感铺垫，不抢主体 */
-  body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .22;
-    background-image:
-      repeating-linear-gradient(0deg, rgba(239, 231, 212, .022) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(90deg, rgba(239, 231, 212, .016) 0 1px, transparent 1px 6px);
-  }
-  .page { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 0 52px 96px; }
-  .latin { font-family: var(--latin); text-transform: uppercase; letter-spacing: .24em; font-size: 13px; color: var(--gold-dim); }
+:root{
+  --paper:#f2eee4;
+  --paper-2:#eae4d6;
+  --paper-3:#e0d8c6;
+  --ink:#1e2528;
+  --ink-2:#48524f;
+  --ink-3:#7b837d;
+  --jade:#46695e;
+  --jade-2:#89a399;
+  --cinnabar:#a63c2e;
+  --line:rgba(30,37,40,.16);
+  --line-2:rgba(30,37,40,.08);
+  --kai:"KaiTi","STKaiti","华文楷体","Kaiti SC","FangSong","仿宋",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--kai);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:18px;
+  line-height:1.9;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* 素绢光：极淡天光，不抢卡面 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% -8%,rgba(255,255,255,.65),transparent 62%);
+}
+/* 随节气横移的日影 */
+#sunShadow{
+  position:fixed;top:0;left:0;width:32vw;height:100vh;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(70,105,94,.045),transparent);
+  transform:translateX(-20vw);transition:transform 1.4s cubic-bezier(.22,1,.36,1);
+}
+.wrap{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:0 46px}
 
-  /* ── 中轴天头：左三 · 中题 · 右三 ── */
-  .masthead {
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-    padding: 26px 0 22px; border-bottom: 1px solid var(--hairline);
-    position: relative;
-  }
-  .masthead::after {
-    content: ""; position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%);
-    width: 96px; height: 1px; background: var(--gold);
-  }
-  .mast-left { font-size: 15px; letter-spacing: .18em; color: var(--silk-faint); }
-  .mast-center { font-size: 24px; letter-spacing: .34em; color: var(--gold); padding-left: .34em; }
-  .mast-right { display: flex; justify-content: flex-end; align-items: center; gap: 26px; flex-wrap: wrap; }
-  .mast-right a {
-    color: var(--silk-faint); text-decoration: none; font-size: 15px; letter-spacing: .16em;
-    transition: color .35s var(--ease);
-  }
-  .mast-right a:hover { color: var(--gold); }
-  .mast-right .mast-annual {
-    color: var(--gold-dim); border-bottom: 1px solid var(--hairline); padding-bottom: 2px;
-    cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0;
-    font-family: inherit; font-size: 15px; letter-spacing: .16em;
-  }
-  .mast-right .mast-annual:hover { color: var(--gold); border-bottom-color: var(--gold); }
+/* ───────── 天头：细线栏，不做导航胶囊 ───────── */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:22px 0 18px;border-bottom:1px solid var(--line);
+  font-size:16px;letter-spacing:.16em;color:var(--ink-2);
+}
+.topbar .brand{display:flex;align-items:center;gap:14px;color:var(--ink);letter-spacing:.3em}
+.topbar .brand i{display:block;width:1px;height:18px;background:var(--line)}
+.topbar nav{display:flex;gap:26px;align-items:center}
+.topbar nav a{color:var(--ink-2);text-decoration:none;transition:color .3s}
+.topbar nav a:hover{color:var(--jade)}
+.seal-btn{
+  border:1.5px solid var(--cinnabar);color:var(--cinnabar);background:transparent;
+  font-family:inherit;font-size:16px;letter-spacing:.2em;padding:5px 14px;cursor:pointer;
+  transition:background .3s,color .3s;line-height:1.5;
+}
+.seal-btn:hover{background:var(--cinnabar);color:var(--paper)}
 
-  /* ── 卷首：不对称编辑式栅格 · 一屏只讲一件事 ── */
-  .frontispiece {
-    display: grid; grid-template-columns: 62px minmax(0, 1fr) 340px;
-    gap: 52px; align-items: center;
-    padding: 108px 0 100px; position: relative;
-  }
-  .title-slip {
-    align-self: start; margin-top: 18px;
-    writing-mode: vertical-rl; text-orientation: upright;
-    font-size: 17px; letter-spacing: .42em; color: var(--gold-dim);
-    padding-left: 16px; border-left: 1px solid var(--hairline);
-    min-height: 260px;
-  }
-  .front-main { position: relative; }
-  .front-eyebrow { margin-bottom: 26px; }
-  .front-main h1 {
-    font-size: clamp(56px, 7.4vw, 96px); font-weight: 400; line-height: 1.22;
-    letter-spacing: .14em; color: var(--silk); position: relative; display: inline-block;
-  }
-  .front-main h1 span { color: var(--gold); }
-  /* 唯一朱砂印：全站每屏最多一处 */
-  .seal {
-    display: inline-grid; grid-template-columns: 1fr 1fr; place-items: center;
-    width: 56px; height: 56px; margin-left: 22px; vertical-align: middle;
-    background: var(--cinnabar); color: #f6efe3;
-    font-size: 18px; line-height: 1; letter-spacing: 0;
-    border: 1px solid rgba(246, 239, 227, .28);
-    box-shadow: inset 0 0 0 2px rgba(179, 58, 43, .9), inset 0 0 0 3px rgba(246, 239, 227, .22);
-    transform: rotate(-2deg);
-  }
-  .front-sub {
-    margin-top: 28px; font-size: 19px; letter-spacing: .1em; color: var(--silk-dim);
-    max-width: 36em;
-  }
-  .front-rule { margin: 46px 0 34px; width: 100%; max-width: 560px; height: 26px; display: block; }
-  .front-actions { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
-  .line-btn {
-    background: none; border: 0; border-bottom: 1px solid var(--hairline);
-    color: var(--gold-dim); font-family: inherit; font-size: 17px; letter-spacing: .16em;
-    padding: 6px 0 8px; cursor: pointer; transition: color .35s var(--ease), border-color .35s var(--ease);
-  }
-  .line-btn:hover, .line-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
-  .line-btn.pending { color: var(--silk-faint); }
-  .annual-note { margin-top: 18px; font-size: 15px; color: var(--silk-faint); letter-spacing: .04em; }
-  .front-figure { position: relative; display: flex; justify-content: center; align-items: center; }
-  .front-figure svg { width: 100%; max-width: 336px; height: auto; display: block; }
+/* ───────── 首屏：观象台 ───────── */
+.observatory{
+  display:grid;grid-template-columns:minmax(180px,1fr) minmax(420px,600px) minmax(210px,1fr);
+  align-items:center;gap:30px;min-height:calc(100vh - 74px);padding:34px 0 46px;
+}
+.vertical-title{
+  writing-mode:vertical-rl;text-orientation:upright;justify-self:start;
+  font-size:clamp(52px,5.4vw,86px);letter-spacing:.26em;line-height:1.1;
+  color:var(--ink);font-weight:400;
+}
+.vertical-title small{
+  display:block;font-size:18px;letter-spacing:.3em;color:var(--jade);
+  margin-top:26px;
+}
+.title-seal{
+  display:inline-block;margin-top:28px;padding:6px 5px;border:1.5px solid var(--cinnabar);
+  color:var(--cinnabar);font-size:15px;letter-spacing:.12em;line-height:1.25;
+  writing-mode:vertical-rl;text-orientation:upright;
+}
+.dial-stage{position:relative;display:flex;align-items:center;justify-content:center}
+.dial-halo{
+  position:absolute;width:86%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(70,105,94,.07),transparent 68%);
+  pointer-events:none;
+}
+#dial{width:100%;max-width:600px;height:auto;display:block;touch-action:none;cursor:grab;user-select:none}
+#dial.dragging{cursor:grabbing}
+#dialRot{transform-origin:300px 300px;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+#dial.dragging #dialRot,#dialRot.free{transition:none}
+.dial-tick{stroke:var(--line);stroke-width:1}
+.dial-tick.major{stroke:var(--jade-2);stroke-width:1.6}
+.dial-tick.spring{stroke:var(--jade);stroke-width:2.2}
+.dial-qi{font-family:var(--kai);font-size:22px;fill:var(--ink-2);cursor:pointer;transition:fill .3s,font-size .3s}
+.dial-qi.spring{fill:var(--ink)}
+.dial-qi:hover{fill:var(--jade);font-size:26px}
+.dial-center-qi{font-family:var(--kai);font-size:74px;fill:var(--ink);letter-spacing:.02em;pointer-events:none}
+.dial-center-name{font-family:var(--kai);font-size:20px;fill:var(--jade);letter-spacing:.28em;pointer-events:none}
+.dial-needle{fill:var(--cinnabar)}
+.dial-ghost{stroke:var(--ink-3);stroke-width:1.1;fill:none;opacity:.55}
+.dial-star{fill:var(--ink);opacity:.72}
+.dial-band{fill:none;stroke-linecap:butt}
+.dial-hint{
+  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  font-size:15px;letter-spacing:.18em;color:var(--ink-3);white-space:nowrap;
+}
+.readout{
+  justify-self:end;align-self:center;width:100%;max-width:300px;
+  border-left:1px solid var(--line);padding:8px 0 8px 28px;
+}
+.readout .kicker{font-size:15px;letter-spacing:.28em;color:var(--jade)}
+.readout .term-big{font-size:46px;letter-spacing:.16em;line-height:1.35;margin:6px 0 2px}
+.readout .hero{font-size:20px;letter-spacing:.2em;color:var(--ink-2)}
+.readout .rule{height:1px;background:var(--line);margin:20px 0}
+.readout dl{display:grid;grid-template-columns:64px 1fr;gap:8px 10px;font-size:16px;color:var(--ink-2)}
+.readout dt{color:var(--ink-3);letter-spacing:.14em}
+.readout dd{color:var(--ink)}
+.readout .axes{display:flex;gap:10px;margin-top:18px;font-size:15px;color:var(--jade)}
+.readout .axes span{min-width:62px}
+.readout .axes b{font-weight:400;font-size:26px;color:var(--ink);display:block;line-height:1.3}
+.readout .tools{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.text-btn{
+  background:none;border:none;border-bottom:1px solid var(--line);color:var(--ink-2);
+  font-family:inherit;font-size:16px;letter-spacing:.14em;padding:2px 0;cursor:pointer;
+  transition:color .3s,border-color .3s;
+}
+.text-btn:hover{color:var(--jade);border-color:var(--jade)}
 
-  /* ── 卷册展开 · 年运总纲 ── */
-  .year-panel {
-    margin: 0 0 104px; padding: 44px 0 40px;
-    border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
-    position: relative; animation: inkSettle .55s var(--ease) both;
-  }
-  .year-panel::before, .year-panel::after {
-    content: ""; position: absolute; left: 0; right: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, var(--hairline), transparent);
-  }
-  .year-panel::before { top: 5px; } .year-panel::after { bottom: 5px; }
-  .year-head { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 52px; align-items: start; }
-  .year-slip {
-    writing-mode: vertical-rl; text-orientation: upright; font-size: 16px; letter-spacing: .36em;
-    color: var(--gold-dim); padding-left: 14px; border-left: 1px solid var(--hairline);
-  }
-  .year-title { font-size: 30px; letter-spacing: .2em; color: var(--gold); font-weight: 400; margin: 8px 0 8px; }
-  .year-desc { font-size: 16px; color: var(--silk-dim); margin-bottom: 28px; }
-  .year-facts { display: flex; flex-wrap: wrap; gap: 0 32px; margin-bottom: 30px; }
-  .year-fact { border-left: 1px solid var(--hairline); padding-left: 16px; margin-bottom: 12px; }
-  .year-fact span { display: block; font-size: 14px; letter-spacing: .2em; color: var(--silk-faint); }
-  .year-fact b { display: block; font-size: 19px; font-weight: 400; color: var(--gold); letter-spacing: .08em; }
-  table.steps { width: 100%; border-collapse: collapse; font-size: 16px; }
-  table.steps th, table.steps td { padding: 12px 12px; text-align: left; border-bottom: 1px solid var(--hairline-soft); }
-  table.steps th { color: var(--gold-dim); font-weight: 400; letter-spacing: .16em; font-size: 15px; }
-  table.steps td { color: var(--silk-dim); }
-  table.steps tr.is-spring td { color: var(--silk); background: rgba(228, 198, 142, .045); }
-  table.steps td:first-child { color: var(--gold); letter-spacing: .08em; }
+/* ───────── 岁次牒：年运总纲 ───────── */
+.breed{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:0 0 8px;margin-bottom:64px;
+}
+.breed summary{
+  list-style:none;cursor:pointer;padding:22px 0;display:flex;align-items:center;
+  justify-content:space-between;font-size:22px;letter-spacing:.24em;
+}
+.breed summary::-webkit-details-marker{display:none}
+.breed summary::after{content:"展 牒 ＋";font-size:15px;color:var(--jade);letter-spacing:.2em}
+.breed[open] summary::after{content:"收 牒 －"}
+.breed-body{
+  display:grid;grid-template-columns:1fr 1.35fr;gap:48px;padding:18px 0 34px;
+  animation:inkIn .6s ease both;
+}
+.breed-facts{display:grid;grid-template-columns:96px 1fr;gap:10px 14px;font-size:17px;align-content:start}
+.breed-facts dt{color:var(--ink-3);letter-spacing:.16em}
+.breed-facts dd{color:var(--ink)}
+.breed-facts dd b{color:var(--cinnabar);font-weight:400}
+.step-list{list-style:none;border-top:1px solid var(--line-2)}
+.step-list li{
+  display:grid;grid-template-columns:74px 118px 1fr auto;gap:14px;align-items:baseline;
+  padding:10px 4px;border-bottom:1px solid var(--line-2);font-size:16px;color:var(--ink-2);
+}
+.step-list li.is-spring{color:var(--ink);background:rgba(70,105,94,.055)}
+.step-list li em{font-style:normal;color:var(--jade);letter-spacing:.12em}
+.step-list li .dot{width:7px;height:7px;border-radius:50%;background:var(--line);display:inline-block}
+.step-list li.is-spring .dot{background:var(--cinnabar)}
 
-  /* ── 二十四气圭表横尺：结构即内容 ── */
-  .solar-ruler {
-    border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
-    padding: 26px 0 22px; margin-bottom: 56px;
-  }
-  .ruler-bar { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 0; position: relative; }
-  .ruler-tick {
-    position: relative; text-align: center; padding: 0 0 6px; cursor: default;
-    color: var(--silk-faint); font-size: 15px; letter-spacing: .06em;
-  }
-  .ruler-tick::before {
-    content: ""; display: block; width: 1px; height: 14px; margin: 0 auto 8px;
-    background: var(--hairline); transition: height .35s var(--ease), background .35s var(--ease);
-  }
-  .ruler-tick.spring { color: var(--gold); cursor: pointer; }
-  .ruler-tick.spring::before { height: 22px; background: var(--gold-dim); }
-  .ruler-tick.spring:hover::before, .ruler-tick.spring.on::before { height: 30px; background: var(--gold); }
-  .ruler-tick.spring:hover, .ruler-tick.spring.on { color: var(--silk); }
-  .ruler-labels { display: flex; justify-content: space-between; margin-top: 12px; }
-  .ruler-labels span { font-size: 14px; letter-spacing: .22em; color: var(--silk-faint); }
-  .ruler-labels span:first-child { color: var(--gold-dim); }
+/* ───────── 四季行卷 ───────── */
+.season-scroll{
+  display:grid;grid-template-columns:132px 1fr;gap:44px;
+  padding:56px 0 64px;border-top:1px solid var(--line);
+}
+.season-vertical{
+  writing-mode:vertical-rl;text-orientation:upright;justify-self:start;
+  display:flex;align-items:flex-start;gap:18px;
+}
+.season-char{font-size:82px;line-height:1;letter-spacing:.06em;color:var(--ink)}
+.season-scroll.spring .season-char{color:var(--jade)}
+.season-verse{font-size:17px;letter-spacing:.26em;color:var(--ink-3);margin-top:8px}
+.season-mark{
+  writing-mode:horizontal-tb;border:1px solid var(--line);color:var(--ink-3);
+  font-size:14px;padding:3px 6px;letter-spacing:.1em;align-self:flex-start;margin-top:6px;
+}
+.season-scroll.spring .season-mark{border-color:var(--cinnabar);color:var(--cinnabar)}
+.season-body{min-width:0}
+.season-lead{
+  display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+  padding-bottom:18px;margin-bottom:30px;border-bottom:1px solid var(--line-2);
+}
+.season-lead h2{font-size:28px;font-weight:400;letter-spacing:.2em;color:var(--jade)}
+.season-lead span{font-size:16px;letter-spacing:.18em;color:var(--ink-3)}
 
-  /* ── 展阅提示：细线眉题，不做胶囊 ── */
-  .reading-hint {
-    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-    margin-bottom: 76px; font-size: 16px; letter-spacing: .12em; color: var(--silk-dim);
-  }
-  .reading-hint::before { content: ""; width: 42px; height: 1px; background: var(--gold); }
-  .reading-hint b { color: var(--gold); font-weight: 400; }
-  .reading-hint .sep { color: var(--gold-dim); }
+/* 卡片玉轨：3 列 × 2 行，错落呼吸 */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:46px 34px}
+.card-slot{position:relative;animation:slotIn .85s cubic-bezier(.22,1,.36,1) both}
+.rail{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  font-size:15px;letter-spacing:.16em;color:var(--ink-3);
+}
+.rail::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.rail .num{color:var(--jade);font-size:16px}
+.card-cell.active .rail .num{color:var(--cinnabar)}
+.card-cell:nth-child(2n) .card-wrap{margin-top:38px}
+.card-wrap{
+  position:relative;perspective:1600px;cursor:pointer;outline:none;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.card-wrap:hover{transform:translateY(-6px)}
+.card-wrap:focus-visible{box-shadow:0 0 0 2px var(--jade)}
+.card{
+  position:relative;width:100%;aspect-ratio:2/3;transform-style:preserve-3d;
+  transition:transform .95s cubic-bezier(.22,1,.36,1);
+}
+.card-wrap.flipped .card{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--paper-2);overflow:hidden;
+}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face.back{transform:rotateY(180deg)}
+/* 启匣扫光 */
+.card-wrap::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:linear-gradient(108deg,transparent 20%,rgba(255,255,255,.42) 48%,transparent 74%);
+  transform:translateX(-130%);opacity:0;
+}
+.card-wrap.sweep::after{animation:sweep .78s ease-out}
+.card-caption{
+  margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-size:18px;letter-spacing:.14em;color:var(--ink);
+}
+.card-caption small{font-size:15px;color:var(--ink-3);letter-spacing:.08em}
+.card-cell.active .card-caption{color:var(--jade)}
+.card-cell.active .card-caption small{color:var(--cinnabar)}
+.card-object{margin-top:4px;font-size:15px;letter-spacing:.1em;color:var(--ink-3)}
 
-  /* ── 四季册页 ── */
-  .season { margin-bottom: 112px; scroll-margin-top: 30px; }
-  .season-head {
-    display: grid; grid-template-columns: 62px minmax(0, 1fr) auto;
-    gap: 52px; align-items: start;
-    padding-bottom: 22px; margin-bottom: 42px;
-    border-bottom: 1px solid var(--hairline); position: relative;
-  }
-  .season-head::after {
-    content: ""; position: absolute; left: 0; bottom: -1px; width: 112px; height: 1px; background: var(--gold);
-  }
-  .season-glyph {
-    writing-mode: vertical-rl; text-orientation: upright;
-    font-size: 40px; line-height: 1.1; letter-spacing: .1em; color: var(--gold);
-    padding-left: 16px; border-left: 1px solid var(--hairline);
-  }
-  .season-name { font-size: 30px; letter-spacing: .22em; color: var(--silk); line-height: 1.4; }
-  .season-terms { display: block; margin-top: 8px; font-size: 16px; letter-spacing: .14em; color: var(--silk-faint); }
-  .season-state {
-    font-size: 15px; letter-spacing: .14em; color: var(--gold-dim);
-    border-bottom: 1px solid var(--hairline); padding-bottom: 3px; margin-top: 8px;
-  }
+/* 笺注：就近展开于该行卡片正下方，逐行显影 */
+.commentary{
+  grid-column:1/-1;margin:4px 0 12px;padding:34px 40px 26px;
+  border-top:1.5px solid var(--jade);border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.36);
+  display:grid;grid-template-columns:130px 1fr;gap:36px;
+  animation:inkIn .55s ease both;
+}
+.cm-side{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-size:26px;letter-spacing:.3em;color:var(--jade);border-right:1px solid var(--line-2);
+  padding-right:18px;justify-self:start;
+}
+.cm-main{min-width:0}
+.cm-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.cm-head h3{font-size:30px;font-weight:400;letter-spacing:.2em;color:var(--ink)}
+.cm-head span{font-size:16px;letter-spacing:.14em;color:var(--ink-3)}
+.cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.cm-block{border-top:1px solid var(--line-2);padding-top:14px;opacity:0;animation:inkIn .65s ease forwards}
+.cm-block:nth-child(1){animation-delay:.10s}
+.cm-block:nth-child(2){animation-delay:.20s}
+.cm-block:nth-child(3){animation-delay:.30s}
+.cm-block:nth-child(4){animation-delay:.40s}
+.cm-label{font-size:15px;letter-spacing:.24em;color:var(--jade);margin-bottom:10px}
+.cm-block p{font-size:18px;color:var(--ink);line-height:1.95}
+.cm-block .soft{font-size:16px;color:var(--ink-2);line-height:1.9}
+.hou-list{list-style:none}
+.hou-list li{font-size:17px;padding:5px 0;border-bottom:1px dashed var(--line-2);color:var(--ink)}
+.hou-list li:last-child{border-bottom:none}
+.hou-list em{font-style:normal;color:var(--cinnabar);margin-right:10px;font-size:15px;letter-spacing:.14em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips span{border:1px solid var(--line);padding:2px 11px;font-size:15px;color:var(--jade);letter-spacing:.12em}
+.reading-note{margin-top:24px;border-top:1px solid var(--line-2);padding-top:14px}
+.reading-note summary{cursor:pointer;list-style:none;font-size:16px;letter-spacing:.2em;color:var(--jade)}
+.reading-note summary::-webkit-details-marker{display:none}
+.reading-note summary::after{content:" ＋";color:var(--cinnabar)}
+.reading-note[open] summary::after{content:" －"}
+.reading-note ul{margin-top:12px;padding-left:20px}
+.reading-note li{font-size:16px;color:var(--ink-2);line-height:1.9;margin-bottom:5px}
+.reading-note li b{color:var(--ink);font-weight:400}
 
-  /* 2 行 3 列展陈：无重投影、无圆角描边，靠发丝线与留白立秩序 */
-  .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 54px 34px; }
-  .card-wrap {
-    perspective: 1900px; width: 100%; aspect-ratio: 2 / 3;
-    cursor: pointer; outline: none; position: relative;
-    transition: transform .6s var(--ease);
-  }
-  .card-wrap:hover { transform: translateY(-6px); }
-  .card-wrap:focus-visible { outline: 1px solid var(--gold); outline-offset: 8px; }
-  .card {
-    position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
-    transition: transform .9s cubic-bezier(.22, .8, .22, 1);
-  }
-  .card.flipped { transform: rotateY(180deg); }
-  .face {
-    position: absolute; inset: 0; overflow: hidden;
-    backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    border: 1px solid rgba(228, 198, 142, .16);
-    transition: border-color .45s var(--ease);
-  }
-  .card-wrap:hover .face { border-color: rgba(228, 198, 142, .42); }
-  .face img { width: 100%; height: 100%; display: block; object-fit: cover; }
-  .face.back { transform: rotateY(180deg); }
-  .card-caption {
-    margin-top: 18px; text-align: center; font-size: 17px; letter-spacing: .16em; color: var(--gold-dim);
-    display: flex; align-items: center; justify-content: center; gap: 12px;
-  }
-  .card-caption .cn-index { font-size: 14px; color: var(--silk-faint); letter-spacing: .08em; }
-  .card-caption::before, .card-caption::after {
-    content: ""; width: 22px; height: 1px; background: var(--hairline);
-  }
-  .card-cell.active .card-caption { color: var(--gold); }
-  .card-cell.active .card-caption::before, .card-cell.active .card-caption::after { background: var(--gold-dim); }
-  .card-cell.active .card-caption .active-tag { color: var(--gold); }
-  .card-caption .active-tag { display: none; font-size: 14px; letter-spacing: .08em; color: var(--gold); }
-  .card-cell.active .card-caption .active-tag { display: inline; }
+/* 未启之卷 */
+.sealed{
+  display:flex;align-items:center;gap:22px;padding:34px 0;
+  color:var(--ink-3);font-size:17px;letter-spacing:.2em;
+}
+.sealed::before,.sealed::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.sealed i{
+  font-style:normal;border:1px solid var(--line);width:36px;height:36px;
+  display:grid;place-items:center;font-size:16px;color:var(--ink-3);
+}
+footer{
+  border-top:1px solid var(--line);padding:26px 0 60px;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-size:15px;letter-spacing:.14em;color:var(--ink-3);
+}
+@keyframes slotIn{to{opacity:1;transform:none}}
+@keyframes inkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sweep{0%{transform:translateX(-130%);opacity:0}30%{opacity:1}100%{transform:translateX(130%);opacity:0}}
 
-  /* 未定样季节：八棱花窗留白，不是虚线方框 */
-  .empty-season {
-    padding: 58px 0 42px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 20px; color: var(--silk-faint);
-  }
-  .window-svg { width: 216px; height: auto; display: block; opacity: .82; }
-  .empty-season .empty-text { font-size: 16px; letter-spacing: .24em; color: var(--silk-faint); }
-  .empty-season .empty-text b { color: var(--gold-dim); font-weight: 400; }
-
-  /* ── 翻转后笺注：紧接卡片下方，按行就近展开 ── */
-  .commentary {
-    grid-column: 1 / -1; width: 100%;
-    margin: -6px 0 22px;
-    border-top: 1px solid var(--gold); border-bottom: 1px solid var(--hairline);
-    padding: 40px 0 34px; position: relative; animation: inkSettle .55s var(--ease) both;
-  }
-  .commentary::before {
-    content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 140px; height: 1px; background: rgba(228, 198, 142, .35);
-  }
-  .cm-head { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 52px; padding-bottom: 28px; border-bottom: 1px solid var(--hairline-soft); }
-  .cm-slip {
-    writing-mode: vertical-rl; text-orientation: upright; font-size: 16px; letter-spacing: .42em;
-    color: var(--gold-dim); padding-left: 14px; border-left: 1px solid var(--hairline);
-  }
-  .cm-head h2 { margin-top: 8px; font-size: 34px; font-weight: 400; letter-spacing: .2em; color: var(--gold); }
-  .cm-deck { margin-top: 8px; font-size: 16px; letter-spacing: .08em; color: var(--silk-dim); }
-  .cm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 44px; margin-top: 34px; }
-  .cm-block { border-top: 1px solid var(--hairline); padding-top: 16px; }
-  .cm-label {
-    font-size: 15px; letter-spacing: .24em; color: var(--gold-dim); margin-bottom: 14px;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .cm-label::after { content: ""; flex: 1; height: 1px; background: var(--hairline-soft); }
-  .cm-block p { font-size: 19px; color: var(--silk); line-height: 2; }
-  .cm-block .soft { font-size: 16px; color: var(--silk-dim); line-height: 1.95; }
-  .hou-list { list-style: none; }
-  .hou-list li { font-size: 18px; color: var(--silk); padding: 8px 0; border-bottom: 1px dashed var(--hairline-soft); }
-  .hou-list li:last-child { border-bottom: none; }
-  .hou-list em { font-style: normal; color: var(--gold); margin-right: 14px; font-size: 15px; letter-spacing: .12em; }
-  .star-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-  .star-chips span {
-    font-size: 16px; color: var(--gold); border-bottom: 1px solid var(--hairline);
-    padding: 3px 2px; letter-spacing: .08em;
-  }
-  .artifact-name { font-size: 20px; color: var(--gold); letter-spacing: .1em; margin-bottom: 12px; }
-  .reading-note { margin-top: 34px; border-top: 1px solid var(--hairline-soft); padding-top: 20px; }
-  .reading-note summary {
-    cursor: pointer; list-style: none; font-size: 16px; letter-spacing: .18em; color: var(--gold-dim);
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .reading-note summary::-webkit-details-marker { display: none; }
-  .reading-note summary::after { content: "＋"; font-size: 19px; color: var(--gold); }
-  .reading-note[open] summary::after { content: "－"; }
-  .reading-note ul { margin-top: 16px; padding-left: 24px; }
-  .reading-note li { font-size: 16px; color: var(--silk-dim); line-height: 2; margin-bottom: 8px; }
-  .reading-note li b { color: var(--gold); font-weight: 400; }
-
-  /* ── 卷尾 ── */
-  footer {
-    margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--hairline);
-    display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-    font-size: 15px; color: var(--silk-faint); letter-spacing: .08em;
-  }
-  footer .seal-small {
-    display: inline-block; border: 1px solid var(--cinnabar); color: var(--cinnabar);
-    font-size: 14px; padding: 0 6px; letter-spacing: .1em; margin-right: 10px;
-  }
-
-  @keyframes inkSettle { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  }
-  @media (max-width: 1080px) {
-    .page { padding: 0 32px 80px; }
-    .frontispiece { grid-template-columns: 48px minmax(0, 1fr); gap: 32px; padding: 76px 0 72px; }
-    .front-figure { grid-column: 2; justify-content: flex-start; }
-    .front-figure svg { max-width: 260px; }
-    .year-head, .cm-head { grid-template-columns: 48px minmax(0, 1fr); gap: 32px; }
-    .season-head { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 32px; }
-  }
-  @media (max-width: 900px) {
-    .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
-    .season-terms { width: 100%; margin-left: 0; }
-    .ruler-tick span { display: none; }
-    .ruler-tick.spring span { display: inline; }
-  }
-  @media (max-width: 600px) {
-    .page { padding: 0 22px 60px; }
-    .masthead { grid-template-columns: 1fr auto; gap: 10px; }
-    .mast-left { display: none; }
-    .mast-center { font-size: 20px; }
-    .frontispiece { grid-template-columns: 1fr; gap: 22px; padding: 54px 0 56px; }
-    .title-slip { writing-mode: horizontal-tb; min-height: 0; border-left: 0; border-bottom: 1px solid var(--hairline); padding: 0 0 10px; letter-spacing: .3em; }
-    .front-figure { grid-column: 1; }
-    .seal { width: 48px; height: 48px; margin-left: 12px; font-size: 16px; }
-    .year-head, .cm-head { grid-template-columns: 1fr; gap: 14px; }
-    .year-slip, .cm-slip { writing-mode: horizontal-tb; min-height: 0; border-left: 0; border-bottom: 1px solid var(--hairline); padding: 0 0 8px; }
-    .season-head { grid-template-columns: 40px minmax(0, 1fr); gap: 20px; }
-    .season-state { grid-column: 2; margin-top: 0; justify-self: start; }
-    .card-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
-    .cm-grid { grid-template-columns: 1fr; gap: 26px; }
-    .commentary { padding: 30px 0 24px; }
-    table.steps th:nth-child(4), table.steps td:nth-child(4) { display: none; }
-  }
+@media(max-width:1100px){
+  .observatory{grid-template-columns:1fr;min-height:auto;gap:28px;padding:36px 0 52px}
+  .vertical-title{writing-mode:horizontal-tb;font-size:56px;display:flex;align-items:baseline;gap:20px}
+  .vertical-title small{margin-top:0;font-size:16px}
+  .title-seal{writing-mode:horizontal-tb;margin-top:0}
+  .dial-stage{max-width:560px;margin:0 auto;width:100%}
+  .readout{max-width:none;justify-self:stretch;border-left:none;border-top:1px solid var(--line);padding:22px 0 0}
+  .breed-body{grid-template-columns:1fr;gap:28px}
+  .season-scroll{grid-template-columns:1fr;gap:24px}
+  .season-vertical{writing-mode:horizontal-tb;align-items:baseline;gap:16px}
+  .season-char{font-size:56px}
+  .season-verse,.season-mark{margin-top:0}
+}
+@media(max-width:680px){
+  .wrap{padding:0 20px}
+  .topbar nav a:not(.seal-btn){display:none}
+  .card-grid{grid-template-columns:1fr;gap:34px}
+  .card-cell:nth-child(2n) .card-wrap{margin-top:0}
+  .commentary{grid-template-columns:1fr;padding:24px 20px;gap:18px}
+  .cm-side{writing-mode:horizontal-tb;border-right:none;border-bottom:1px solid var(--line-2);padding:0 0 12px}
+  .cm-grid{grid-template-columns:1fr}
+  .step-list li{grid-template-columns:64px 1fr auto;gap:8px}
+  .step-list li span:nth-child(2){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .card-slot{opacity:1;transform:none}
+  .cm-block{opacity:1}
+}
 </style>
 </head>
 <body>
-<main class="page">
-  <header class="masthead">
-    <div class="mast-left">岁在丁未 · 二〇二七</div>
-    <div class="mast-center">节气玉衡</div>
-    <nav class="mast-right" aria-label="四季导航">
-      <a href="#seasonSpring">春</a><a href="#seasonSummer">夏</a><a href="#seasonAutumn">秋</a><a href="#seasonWinter">冬</a>
-      <button class="mast-annual pending" id="btnAnnual">个人年度运势 · 待接入</button>
+<div id="sunShadow"></div>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">节气玉衡 <i></i> 2027 丁未</div>
+    <nav>
+      <a href="#breed">岁次牒</a>
+      <a href="#seasonSpring">春</a>
+      <a href="#seasonSummer">夏</a>
+      <a href="#seasonAutumn">秋</a>
+      <a href="#seasonWinter">冬</a>
+      <button class="seal-btn" id="btnAnnual" type="button">岁运</button>
     </nav>
   </header>
 
-  <section class="frontispiece">
-    <aside class="title-slip">观象授时 · 二十四气</aside>
-    <div class="front-main">
-      <div class="latin front-eyebrow">The Twenty-Four Solar Terms · Dingwei 2027</div>
-      <h1>节气<span>玉衡</span><i class="seal" aria-label="丁未岁次朱砂印"><span>丁</span><span>岁</span><span>未</span><span>次</span></i></h1>
-      <p class="front-sub" id="heroSub"></p>
-      <svg class="front-rule" viewBox="0 0 560 26" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 22 C 90 22, 118 6, 186 12 C 246 18, 286 3, 348 10 C 412 17, 464 5, 560 22" fill="none" stroke="rgba(228,198,142,.45)" stroke-width="1"/>
-        <path d="M0 22 C 90 22, 118 6, 186 12 C 246 18, 286 3, 348 10 C 412 17, 464 5, 560 22 L560 26 L0 26 Z" fill="rgba(127,155,142,.08)"/>
-      </svg>
-      <div class="front-actions">
-        <button class="line-btn" id="btnYear">展阅 · 2027 年运总纲</button>
-        <p class="annual-note" id="annualNote">右上角「个人年度运势」预留接入八字／星盘年度运势产品；配置 spring_data.js 中 year.annualUrl 即可跳转</p>
-      </div>
+  <!-- 首屏：可拖拽的二十四气玉衡盘 -->
+  <section class="observatory" aria-label="二十四气玉衡盘">
+    <div class="vertical-title">
+      節氣玉衡
+      <small>觀象授時</small>
+      <span class="title-seal">丁未歲次</span>
     </div>
-    <div class="front-figure" aria-hidden="true">
-      <svg viewBox="0 0 340 340">
-        <defs>
-          <radialGradient id="yardGlow"><stop offset="0%" stop-color="rgba(228,198,142,.12)"/><stop offset="100%" stop-color="rgba(228,198,142,0)"/></radialGradient>
-        </defs>
-        <circle cx="170" cy="170" r="158" fill="url(#yardGlow)"/>
-        <circle cx="170" cy="170" r="142" fill="none" stroke="rgba(228,198,142,.22)" stroke-width="1"/>
-        <circle cx="170" cy="170" r="112" fill="none" stroke="rgba(228,198,142,.13)" stroke-width="1"/>
-        <circle cx="170" cy="170" r="70" fill="none" stroke="rgba(228,198,142,.18)" stroke-width="1"/>
-        <!-- 二十四气刻度：每 15° 一格，春 6 气（艮寅甲卯乙辰）加重 -->
-        <g id="rulerCircle"></g>
-        <!-- 斗柄指艮（东北） -->
-        <line x1="170" y1="170" x2="96" y2="96" stroke="rgba(228,198,142,.65)" stroke-width="1.2"/>
-        <circle cx="96" cy="96" r="3.5" fill="#b33a2b"/>
-        <text x="170" y="164" text-anchor="middle" fill="#e4c68e" font-family="KaiTi,STKaiti,serif" font-size="28" letter-spacing="4">玉衡</text>
-        <text x="170" y="192" text-anchor="middle" fill="#8695a9" font-family="KaiTi,STKaiti,serif" font-size="13" letter-spacing="3">斗柄指艮</text>
-      </svg>
+
+    <div class="dial-stage">
+      <div class="dial-halo"></div>
+      <svg id="dial" viewBox="0 0 600 600" role="img" aria-label="可拖拽旋转的二十四气玉衡盘"></svg>
+      <div class="dial-hint">拖动玉盘或点节气字 · 对准上方朱砂衡位</div>
+    </div>
+
+    <aside class="readout" aria-live="polite">
+      <div class="kicker">衡位所指</div>
+      <div class="term-big" id="rdTerm">立春</div>
+      <div class="hero" id="rdHero">迎春 · 第壹气</div>
+      <div class="rule"></div>
+      <dl>
+        <dt>交节</dt><dd id="rdDate">2027.02.04</dd>
+        <dt>六步</dt><dd id="rdStep">初之气</dd>
+        <dt>主客</dt><dd id="rdQi">厥阴风木 × 厥阴风木</dd>
+        <dt>观象</dt><dd id="rdStar">昏中胃 · 旦中氐</dd>
+        <dt>斗柄</dt><dd id="rdDou">艮 · 东北</dd>
+      </dl>
+      <div class="axes" id="rdAxes"></div>
+      <div class="tools">
+        <button class="text-btn" id="btnTour" type="button">循时巡转</button>
+        <button class="text-btn" id="btnLocate" type="button">定位卡片</button>
+      </div>
+      <div id="annualNote" style="font-size:15px;color:var(--ink-3);margin-top:16px"></div>
+    </aside>
+  </section>
+
+  <!-- 岁次牒：年运总纲 -->
+  <details class="breed" id="breed">
+    <summary>岁次牒 · 丁未年运总纲</summary>
+    <div class="breed-body" id="breedBody"></div>
+  </details>
+
+  <!-- 春 -->
+  <section class="season-scroll spring" id="seasonSpring">
+    <div class="season-vertical">
+      <div class="season-char">春</div>
+      <div class="season-mark">定样</div>
+      <div class="season-verse">東風解凍</div>
+    </div>
+    <div class="season-body">
+      <div class="season-lead"><h2>春之六气</h2><span>立春 — 谷雨 · 器象面单击启封</span></div>
+      <div class="card-grid" id="springGrid"></div>
     </div>
   </section>
 
-  <section class="year-panel" id="yearPanel" hidden></section>
-
-  <div class="solar-ruler" aria-label="二十四气圭表横尺">
-    <div class="ruler-bar" id="rulerBar"></div>
-    <div class="ruler-labels"><span>春 · 立春至谷雨</span><span>夏</span><span>秋</span><span>冬</span></div>
-  </div>
-
-  <div class="reading-hint" id="hintBar">
-    <span>单击卡片<b>反转查看更多信息</b></span>
-    <span class="sep">·</span>
-    <span id="hintState">当前未选卡片</span>
-  </div>
-
-  <section class="season" id="seasonSpring">
-    <div class="season-head">
-      <span class="season-glyph">春</span>
-      <div>
-        <span class="season-name">春季六气</span>
-        <span class="season-terms">立春 · 雨水 · 惊蛰 · 春分 · 清明 · 谷雨</span>
-      </div>
-      <span class="season-state">定样 6 / 6</span>
-    </div>
-    <div class="card-grid" id="springGrid"></div>
+  <!-- 夏秋冬：未启之卷 -->
+  <section class="season-scroll" id="seasonSummer">
+    <div class="season-vertical"><div class="season-char">夏</div><div class="season-mark">未启</div><div class="season-verse">萬物並秀</div></div>
+    <div class="season-body"><div class="season-lead"><h2>夏之六气</h2><span>立夏 — 大暑</span></div><div class="sealed"><i>封</i>六气尚未定样，待续</div></div>
   </section>
-
-  <section class="season" id="seasonSummer">
-    <div class="season-head">
-      <span class="season-glyph">夏</span>
-      <div>
-        <span class="season-name">夏季六气</span>
-        <span class="season-terms">立夏 · 小满 · 芒种 · 夏至 · 小暑 · 大暑</span>
-      </div>
-      <span class="season-state">待定样</span>
-    </div>
-    <div class="empty-season">
-      <svg class="window-svg" viewBox="0 0 240 266" aria-hidden="true">
-        <polygon points="51,2 189,2 238,51 238,215 189,264 51,264 2,215 2,51" fill="none" stroke="rgba(228,198,142,.13)" stroke-width="1"/>
-        <polygon points="58,10 182,10 230,58 230,208 182,256 58,256 10,208 10,58" fill="rgba(127,155,142,.035)" stroke="rgba(228,198,142,.34)" stroke-width="1"/>
-        <path d="M34 198 C 76 198, 92 164, 122 174 C 152 184, 172 158, 206 198" fill="none" stroke="rgba(127,155,142,.35)" stroke-width="1"/>
-        <text x="120" y="126" text-anchor="middle" fill="#a98b56" font-family="KaiTi,STKaiti,serif" font-size="34" letter-spacing="4">夏</text>
-        <text x="120" y="158" text-anchor="middle" fill="#8695a9" font-family="KaiTi,STKaiti,serif" font-size="13" letter-spacing="3">待定样</text>
-      </svg>
-      <span class="empty-text"><b>夏</b> · 六气尚未定样，待续</span>
-    </div>
+  <section class="season-scroll" id="seasonAutumn">
+    <div class="season-vertical"><div class="season-char">秋</div><div class="season-mark">未启</div><div class="season-verse">涼風至</div></div>
+    <div class="season-body"><div class="season-lead"><h2>秋之六气</h2><span>立秋 — 霜降</span></div><div class="sealed"><i>封</i>六气尚未定样，待续</div></div>
   </section>
-
-  <section class="season" id="seasonAutumn">
-    <div class="season-head">
-      <span class="season-glyph">秋</span>
-      <div>
-        <span class="season-name">秋季六气</span>
-        <span class="season-terms">立秋 · 处暑 · 白露 · 秋分 · 寒露 · 霜降</span>
-      </div>
-      <span class="season-state">待定样</span>
-    </div>
-    <div class="empty-season">
-      <svg class="window-svg" viewBox="0 0 240 266" aria-hidden="true">
-        <polygon points="51,2 189,2 238,51 238,215 189,264 51,264 2,215 2,51" fill="none" stroke="rgba(228,198,142,.13)" stroke-width="1"/>
-        <polygon points="58,10 182,10 230,58 230,208 182,256 58,256 10,208 10,58" fill="rgba(127,155,142,.035)" stroke="rgba(228,198,142,.34)" stroke-width="1"/>
-        <path d="M34 198 C 76 198, 92 164, 122 174 C 152 184, 172 158, 206 198" fill="none" stroke="rgba(127,155,142,.35)" stroke-width="1"/>
-        <text x="120" y="126" text-anchor="middle" fill="#a98b56" font-family="KaiTi,STKaiti,serif" font-size="34" letter-spacing="4">秋</text>
-        <text x="120" y="158" text-anchor="middle" fill="#8695a9" font-family="KaiTi,STKaiti,serif" font-size="13" letter-spacing="3">待定样</text>
-      </svg>
-      <span class="empty-text"><b>秋</b> · 六气尚未定样，待续</span>
-    </div>
-  </section>
-
-  <section class="season" id="seasonWinter">
-    <div class="season-head">
-      <span class="season-glyph">冬</span>
-      <div>
-        <span class="season-name">冬季六气</span>
-        <span class="season-terms">立冬 · 小雪 · 大雪 · 冬至 · 小寒 · 大寒</span>
-      </div>
-      <span class="season-state">待定样</span>
-    </div>
-    <div class="empty-season">
-      <svg class="window-svg" viewBox="0 0 240 266" aria-hidden="true">
-        <polygon points="51,2 189,2 238,51 238,215 189,264 51,264 2,215 2,51" fill="none" stroke="rgba(228,198,142,.13)" stroke-width="1"/>
-        <polygon points="58,10 182,10 230,58 230,208 182,256 58,256 10,208 10,58" fill="rgba(127,155,142,.035)" stroke="rgba(228,198,142,.34)" stroke-width="1"/>
-        <path d="M34 198 C 76 198, 92 164, 122 174 C 152 184, 172 158, 206 198" fill="none" stroke="rgba(127,155,142,.35)" stroke-width="1"/>
-        <text x="120" y="126" text-anchor="middle" fill="#a98b56" font-family="KaiTi,STKaiti,serif" font-size="34" letter-spacing="4">冬</text>
-        <text x="120" y="158" text-anchor="middle" fill="#8695a9" font-family="KaiTi,STKaiti,serif" font-size="13" letter-spacing="3">待定样</text>
-      </svg>
-      <span class="empty-text"><b>冬</b> · 六气尚未定样，待续</span>
-    </div>
+  <section class="season-scroll" id="seasonWinter">
+    <div class="season-vertical"><div class="season-char">冬</div><div class="season-mark">未启</div><div class="season-verse">天地閉藏</div></div>
+    <div class="season-body"><div class="season-lead"><h2>冬之六气</h2><span>立冬 — 大寒</span></div><div class="sealed"><i>封</i>六气尚未定样，待续</div></div>
   </section>
 
   <footer>
-    <span><i class="seal-small">丁未</i>节气玉衡 · 器物护符系列 · 星位连线依真星表实测</span>
-    <span class="latin">In Situ · Observing the Seasons</span>
+    <span>节气玉衡 · 2027 丁未 · 观象授时与器物护符</span>
+    <span>星位连线依真星表，卡面分区为避让版面</span>
   </footer>
-</main>
+</div>
 
-<script src="spring_data.js"></script>
 <script>
-(function () {
-  const D = SPRING_DATA, Y = D.year, CARDS = D.cards;
-  const CLASS_MAP = {
-    "立春": "C · 八节｜节气状态为主，植物为辅",
-    "雨水": "A · 天气词｜天气为主，作物为辅",
-    "惊蛰": "C · 惊蛰｜物候雷动为主，植物为辅",
-    "春分": "C · 八节｜昼夜阴阳均分为主，植物为辅",
-    "清明": "A · 天气词｜气清景明为主，植物为辅",
-    "谷雨": "A · 天气词｜雨为主，谷苗为辅"
-  };
-  const CN = ["壹","贰","叁","肆","伍","陆","柒","捌","玖","拾","拾壹","拾贰","拾叁","拾肆","拾伍","拾陆","拾柒","拾捌","拾玖","贰拾","贰拾壹","贰拾贰","贰拾叁","贰拾肆"];
-  const ALL_TERMS = ["立春","雨水","惊蛰","春分","清明","谷雨","立夏","小满","芒种","夏至","小暑","大暑","立秋","处暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至","小寒","大寒"];
+(function(){
+  "use strict";
+  const Y = SPRING_DATA.year, CARDS = SPRING_DATA.cards;
+  const NS = "http://www.w3.org/2000/svg";
   const $ = id => document.getElementById(id);
-  const grid = $("springGrid"), hintState = $("hintState");
-  let active = -1, cells = [], detailRows = [];
+  const CN = ["壹","贰","叁","肆","伍","陆","柒","捌","玖","拾","拾壹","拾贰","拾叁","拾肆","拾伍","拾陆","拾柒","拾捌","拾玖","贰拾","贰拾壹","贰拾贰","贰拾叁","贰拾肆"];
+  const QIZI = ["艮","寅","甲","卯","乙","辰","巽","巳","丙","午","丁","未","坤","申","庚","酉","辛","戌","乾","亥","壬","子","癸","丑"];
+  const POLAR = ["东北","东北偏东","东","正东","东","东南偏东","东南","东南偏南","南","正南","南","西南偏南","西南","西南偏西","西","正西","西","西北偏西","西北","西北偏北","北","正北","北","东北偏北"];
+  const dial = $("dial"), grid = $("springGrid"), slots = [];
+  let angle = 0, active = -1, dialIndex = 0, tour = false, tourRAF = 0;
+  const dialLabels = [];
 
-  $("heroSub").textContent = [Y.yun, Y.sitian, Y.zaiquan, Y.pattern].join(" · ");
-  const annual = $("btnAnnual");
-  if (Y.annualUrl) {
-    annual.classList.remove("pending");
-    annual.textContent = "个人年度运势 →";
-    annual.addEventListener("click", () => window.open(Y.annualUrl, "_blank"));
-    $("annualNote").textContent = "已接入个人八字／星盘年度运势产品";
+  function svg(tag, attrs, parent){
+    const e = document.createElementNS(NS, tag);
+    for(const k in attrs) e.setAttribute(k, attrs[k]);
+    if(parent) parent.appendChild(e);
+    return e;
   }
-  $("btnYear").addEventListener("click", () => {
-    const p = $("yearPanel");
-    p.hidden = !p.hidden;
-    $("btnYear").classList.toggle("active", !p.hidden);
+  function pt(cx, cy, r, deg){
+    const a = (deg - 90) * Math.PI / 180;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  }
+  function arc(r, a0, a1){
+    const p0 = pt(300, 300, r, a0), p1 = pt(300, 300, r, a1);
+    return `M ${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A ${r} ${r} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`;
+  }
+
+  /* 玉衡盘：四季弧带 + 24 气刻度与气字 + 北斗七星 + 固定衡位 */
+  function buildDial(){
+    const rot = svg("g", {id:"dialRot"}, dial);
+    svg("circle", {cx:300, cy:300, r:286, fill:"none", stroke:"rgba(30,37,40,.18)", "stroke-width":1}, rot);
+    svg("circle", {cx:300, cy:300, r:278, fill:"none", stroke:"rgba(30,37,40,.08)", "stroke-width":1}, rot);
+    svg("circle", {cx:300, cy:300, r:206, fill:"none", stroke:"rgba(30,37,40,.14)", "stroke-width":1}, rot);
+    svg("circle", {cx:300, cy:300, r:142, fill:"none", stroke:"rgba(70,105,94,.22)", "stroke-width":1, "stroke-dasharray":"2 5"}, rot);
+
+    const bands = [
+      [0,90,"rgba(70,105,94,.72)",4],
+      [90,180,"rgba(166,60,46,.24)",2],
+      [180,270,"rgba(150,124,72,.24)",2],
+      [270,360,"rgba(64,92,126,.24)",2]
+    ];
+    bands.forEach(([a0,a1,c,w]) => svg("path",{d:arc(268,a0,a1),class:"dial-band",stroke:c,"stroke-width":w},rot));
+
+    for(let i=0;i<24;i++){
+      const deg = i * 15;
+      const isSpring = i < 6;
+      const p0 = pt(300,300,262,deg), p1 = pt(300,300, isSpring ? 245 : 250, deg);
+      svg("line",{x1:p0[0],y1:p0[1],x2:p1[0],y2:p1[1],
+        class:"dial-tick " + (isSpring ? "spring" : (i%6===0 ? "major":""))},rot);
+      const tp = pt(300,300,226,deg);
+      const t = svg("text",{x:tp[0].toFixed(2),y:tp[1].toFixed(2),class:"dial-qi " + (isSpring?"spring":""),
+        "text-anchor":"middle","dominant-baseline":"central"},rot);
+      t.textContent = QIZI[i];
+      t.dataset.i = i;
+      dialLabels.push({el:t, x:+tp[0].toFixed(2), y:+tp[1].toFixed(2)});
+      t.addEventListener("click", e => { e.stopPropagation(); selectTerm(i, true); });
+    }
+
+    /* 内圈：北斗七星与斗柄示意，落在中心圆与气字环之间 */
+    const big = [[170,175],[190,205],[222,212],[238,188],[264,164],[286,142],[312,126]];
+    svg("polyline",{points:big.map(p=>p.join(",")).join(" "),class:"dial-ghost"},rot);
+    big.forEach(([x,y],k)=>svg("circle",{cx:x,cy:y,r:k===4?4:3.1,class:"dial-star"},rot));
+    svg("circle",{cx:312,cy:126,r:4.5,fill:"var(--cinnabar)"},rot);
+    svg("circle",{cx:312,cy:126,r:9,fill:"none",stroke:"rgba(166,60,46,.45)","stroke-width":1},rot);
+    const lbl = svg("text",{x:300,y:472,class:"dial-center-name","text-anchor":"middle"},rot);
+    lbl.textContent = "斗柄所指";
+
+    /* 中心固定读数：不随盘旋转 */
+    const fixed = svg("g",{},dial);
+    svg("circle",{cx:300,cy:300,r:96,fill:"var(--paper)",stroke:"rgba(30,37,40,.14)"},fixed);
+    svg("circle",{cx:300,cy:300,r:90,fill:"none",stroke:"rgba(70,105,94,.22)","stroke-width":1},fixed);
+    svg("path",{d:"M 300 18 L 292 2 L 308 2 Z",class:"dial-needle"},dial);
+    svg("line",{x1:300,y1:2,x2:300,y2:18,stroke:"var(--cinnabar)","stroke-width":1.5},dial);
+    const cq = svg("text",{id:"dialQi",x:300,y:304,class:"dial-center-qi","text-anchor":"middle","dominant-baseline":"central"},fixed);
+    const cn = svg("text",{id:"dialName",x:300,y:352,class:"dial-center-name","text-anchor":"middle"},fixed);
+    cq.textContent = "艮"; cn.textContent = "立春";
+  }
+
+  function setDialAngle(deg, instant){
+    angle = deg;
+    $("dialRot").setAttribute("transform", `rotate(${deg} 300 300)`);
+    dialLabels.forEach(o => o.el.setAttribute("transform", `rotate(${-deg} ${o.x} ${o.y})`));
+    const idx = ((Math.round(-deg / 15) % 24) + 24) % 24;
+    dialIndex = idx;
+    const c = CARDS[idx];
+    $("dialQi").textContent = c ? c.qizi : QIZI[idx];
+    $("dialName").textContent = c ? c.term : (idx < 6 ? "春" : idx < 12 ? "夏" : idx < 18 ? "秋" : "冬");
+    if(c) renderReadout(c);
+  }
+
+  function renderReadout(c){
+    $("rdTerm").textContent = c.term;
+    $("rdHero").textContent = c.hero + " · 第" + CN[parseInt(c.index,10)-1] + "气";
+    $("rdDate").textContent = c.date;
+    $("rdStep").textContent = c.step;
+    $("rdQi").textContent = c.main_qi + " × " + c.guest_qi;
+    $("rdStar").textContent = "昏中" + c.hun + " · 旦中" + c.dan;
+    $("rdDou").textContent = c.qizi + " · " + c.dou.split("·")[1];
+    $("rdAxes").innerHTML = ["晷光","气盛","物候"].map((k,i)=>
+      `<span>${k}<b>${c.axes[i]}</b></span>`).join("");
+    $("sunShadow").style.transform = `translateX(${(parseInt(c.index,10)-1)/5*62 - 18}vw)`;
+  }
+
+  function selectTerm(i, fromDial){
+    const target = -i * 15;
+    const delta = ((((target - angle + 540) % 360) + 360) % 360) - 180;
+    setDialAngle(angle + delta);
+    if(!fromDial && i < CARDS.length) locateCard(i);
+  }
+
+  /* 拖拽 + 惯性 + 吸附 */
+  let drag = null, vx = 0, lastT = 0;
+  dial.addEventListener("pointerdown", e => {
+    tour = false;
+    drag = {x:e.clientX, start:angle, moved:false};
+    vx = 0; lastT = performance.now();
+    dial.classList.add("dragging");
+    dial.setPointerCapture(e.pointerId);
   });
-  $("yearPanel").innerHTML = `
-    <div class="year-head">
-      <div class="year-slip">年运总纲</div>
-      <div>
-        <div class="latin">Yearly Outline · Five Phases &amp; Six Qi</div>
-        <div class="year-title">${Y.ganzhi} · 岁运与六步</div>
-        <div class="year-desc">每年随干支重排岁运、司天在泉与六步主客气，卡面数值随之重算</div>
-        <div class="year-facts">
-          <div class="year-fact"><span>岁运</span><b>${Y.yun}</b></div>
-          <div class="year-fact"><span>司天</span><b>${Y.sitian}</b></div>
-          <div class="year-fact"><span>在泉</span><b>${Y.zaiquan}</b></div>
-          <div class="year-fact"><span>格局</span><b>${Y.pattern}</b></div>
-        </div>
-        <table class="steps">
-          <thead><tr><th>六步</th><th>节气区间</th><th>主气 × 客气</th><th>关系</th><th>气令</th></tr></thead>
-          <tbody>${Y.sixSteps.map((s, i) =>
-            `<tr class="${i < 2 ? 'is-spring' : ''}"><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]}</td></tr>`
-          ).join("")}</tbody>
-        </table>
-      </div>
-    </div>`;
-
-  // 卷首玉衡星轨：24 气刻度，春 6 气加重
-  (function buildRulerCircle() {
-    const g = $("rulerCircle"), ns = "http://www.w3.org/2000/svg";
-    for (let i = 0; i < 24; i++) {
-      const a = (i * 15 - 90) * Math.PI / 180;
-      const spring = i < 6;
-      const r1 = spring ? 122 : 130, r2 = 142;
-      const line = document.createElementNS(ns, "line");
-      line.setAttribute("x1", 170 + r1 * Math.cos(a));
-      line.setAttribute("y1", 170 + r1 * Math.sin(a));
-      line.setAttribute("x2", 170 + r2 * Math.cos(a));
-      line.setAttribute("y2", 170 + r2 * Math.sin(a));
-      line.setAttribute("stroke", spring ? "rgba(228,198,142,.78)" : "rgba(228,198,142,.24)");
-      line.setAttribute("stroke-width", spring ? "1.6" : "1");
-      g.appendChild(line);
+  dial.addEventListener("pointermove", e => {
+    if(!drag) return;
+    const dx = e.clientX - drag.x;
+    if(Math.abs(dx) > 3) drag.moved = true;
+    const now = performance.now(), dt = Math.max(8, now - lastT);
+    vx = (dx * 0.34) / dt;
+    lastT = now;
+    setDialAngle(drag.start + dx * 0.34, true);
+  });
+  function endDrag(){
+    if(!drag) return;
+    const moved = drag.moved;
+    drag = null;
+    dial.classList.remove("dragging");
+    if(moved){
+      let projected = angle + vx * 220;
+      let snap = Math.round(projected / 15) * 15;
+      setDialAngle(snap);
     }
-  })();
+  }
+  dial.addEventListener("pointerup", endDrag);
+  dial.addEventListener("pointercancel", endDrag);
 
-  // 二十四气圭表横尺：春季 6 气可定位对应卡
-  (function buildRulerBar() {
-    const bar = $("rulerBar");
-    ALL_TERMS.forEach((t, i) => {
-      const el = document.createElement("span");
-      el.className = "ruler-tick" + (i < 6 ? " spring" : "");
-      el.innerHTML = `<span>${t}</span>`;
-      if (i < 6) {
-        el.title = "定位「" + t + "」卡片";
-        el.addEventListener("click", () => {
-          const cell = cells[i];
-          if (!cell) return;
-          if (active !== i) activate(i);
-          cell.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
-      }
-      bar.appendChild(el);
-    });
-  })();
+  function locateCard(i){
+    const cell = slots[i];
+    if(!cell) return;
+    cell.scrollIntoView({behavior:"smooth", block:"center"});
+    cell.querySelector(".card-wrap").classList.add("sweep");
+    setTimeout(()=>cell.querySelector(".card-wrap").classList.remove("sweep"), 820);
+  }
+  $("btnLocate").addEventListener("click", ()=>{
+    if(dialIndex < CARDS.length) locateCard(dialIndex);
+    else {
+      document.getElementById(["seasonSummer","seasonAutumn","seasonWinter"][dialIndex<12?0:dialIndex<18?1:2])
+        .scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  });
+  $("btnTour").addEventListener("click", ()=>{
+    tour = !tour;
+    $("btnTour").textContent = tour ? "停 驻" : "循时巡转";
+    if(tour){
+      $("dialRot").classList.add("free");
+      let last = performance.now();
+      const step = now => {
+        if(!tour) return;
+        const dt = Math.min(60, now - last); last = now;
+        setDialAngle(angle - dt * 0.014, true);
+        tourRAF = requestAnimationFrame(step);
+      };
+      tourRAF = requestAnimationFrame(step);
+    } else {
+      $("dialRot").classList.remove("free");
+      cancelAnimationFrame(tourRAF);
+    }
+  });
 
-  function renderCommentary(c) {
-    return `
-      <div class="cm-head">
-        <div class="cm-slip">气义笺注</div>
-        <div>
-          <div class="latin">Commentary · No.${c.index} / 24 · ${c.date}</div>
-          <h2>${c.term} · ${c.hero}</h2>
-          <p class="cm-deck">${c.en} ｜ ${c.step} · ${c.main_qi} × ${c.guest_qi} ｜ 顶部气字「${c.qizi}」</p>
-        </div>
-      </div>
-      <div class="cm-grid">
-        <article class="cm-block">
-          <div class="cm-label">气义 · 丁未年当令</div>
-          <p>${c.yi_detail}</p>
-        </article>
-        <article class="cm-block">
-          <div class="cm-label">三候 · 候应</div>
-          <ul class="hou-list">
-            ${c.hou_detail.map((h, i) => `<li><em>${["一候", "二候", "三候"][i]}</em>${h}</li>`).join("")}
-          </ul>
-        </article>
-        <article class="cm-block">
-          <div class="cm-label">观象授时 · 真星表</div>
-          <div class="star-chips">
-            <span>日躔 ${c.richi}</span><span>昏中 ${c.hun}</span><span>旦中 ${c.dan}</span>
-            <span>${c.xiang}</span><span>斗柄 ${c.dou}</span><span>气字 ${c.qizi}</span>
+  /* 岁次牒 */
+  $("breedBody").innerHTML = `
+    <dl class="breed-facts">
+      <dt>岁次</dt><dd><b>${Y.ganzhi}</b></dd>
+      <dt>岁运</dt><dd>${Y.yun}</dd>
+      <dt>司天</dt><dd>${Y.sitian}</dd>
+      <dt>在泉</dt><dd>${Y.zaiquan}</dd>
+      <dt>格局</dt><dd>${Y.pattern}</dd>
+    </dl>
+    <ul class="step-list">
+      ${Y.sixSteps.map((s,i)=>`<li class="${i<2?"is-spring":""}">
+        <em>${s[0]}</em><span>${s[1]}</span><span>${s[2]}</span><i class="dot" title="${s[3]} · ${s[4]}"></i>
+      </li>`).join("")}
+    </ul>`;
+
+  /* 卡片与就近笺注 */
+  let detail = null;
+  function closeDetail(){
+    if(detail){ detail.remove(); detail = null; }
+    if(active >= 0 && slots[active]) slots[active].classList.remove("active");
+    active = -1;
+    [...grid.querySelectorAll(".card-wrap")].forEach(w=>w.classList.remove("flipped"));
+  }
+  function renderCommentary(c){
+    const d = document.createElement("div");
+    d.className = "commentary";
+    d.innerHTML = `
+      <div class="cm-side">气义笺注</div>
+      <div class="cm-main">
+        <div class="cm-head"><h3>${c.term} · ${c.hero}</h3>
+          <span>第${CN[parseInt(c.index,10)-1]}气 / 24 · ${c.date} · ${c.en}</span></div>
+        <div class="cm-grid">
+          <div class="cm-block"><div class="cm-label">气 义</div><p>${c.yi_detail}</p></div>
+          <div class="cm-block"><div class="cm-label">三 候 候 应</div><ul class="hou-list">
+            ${c.hou_detail.map((h,i)=>`<li><em>${["一候","二候","三候"][i]}</em>${h.split("：")[1]||h}</li>`).join("")}
+          </ul></div>
+          <div class="cm-block"><div class="cm-label">观 象 授 时</div>
+            <div class="chips">
+              <span>日躔 ${c.richi}</span><span>昏中 ${c.hun}宿</span>
+              <span>旦中 ${c.dan}宿</span><span>斗柄 ${c.dou}</span><span>气字 ${c.qizi}</span>
+            </div>
+            <p class="soft">${c.xiang}。星位与连线依《仪象考成》真星表，卡面分区为避让版面，非同一时刻天球视位置。</p>
           </div>
-          <p class="soft">顶部「${c.qizi}」为二十四气分布字，对应斗柄所指。宿内星数、星位、连线依《仪象考成》HIP 星号与 HYG 星表实测（28 宿 162 星）；昏中／旦中在卡面上的分区为避让版面的安排，非同一时刻天球视位置；四象星气弧为装饰，不冒充星官。</p>
-        </article>
-        <article class="cm-block">
-          <div class="cm-label">器物 · 主辅落位</div>
-          <div class="artifact-name">${c.artifact}</div>
-          <p class="soft">${CLASS_MAP[c.term] || ""}。主标识进入器物本体形制，辅标识收进下缘、身下地景、暗刻与嵌粒；材质与光本身承载天象，不做拟人。</p>
-        </article>
-      </div>
-      <details class="reading-note">
-        <summary>读卡口径 · 数值与六气说明</summary>
-        <ul>
-          <li><b>晷光</b>：当日日照进度；<b>气盛</b>：当令主客气叠加与丁未年运修正；<b>物候</b>：三候推进程度。三项为 0–100 相对刻度，供同套节气横向比较，非实测物理量。</li>
-          <li><b>阴阳太极</b>：按太阳黄经正弦模型（阳极 = 50 + 22·sinλ）划分，春分／秋分 50:50；与「晷光」口径不同，不可互算。</li>
-          <li><b>六气星徽</b>：风、君火、相火、湿、燥、寒六气盛衰的固定槽位，配五行淡色便于跨卡对照，<b>不是</b>六步主客气；主客气见气义面法阵与底部铭牌。</li>
-        </ul>
-      </details>`;
+          <div class="cm-block"><div class="cm-label">器 物 主 辅</div>
+            <p>${c.artifact}</p>
+            <p class="soft">${c.step} · ${c.main_qi} × ${c.guest_qi}｜晷光 ${c.axes[0]}（${c.axis_basis[0]}）· 气盛 ${c.axes[1]}（${c.axis_basis[1]}）· 物候 ${c.axes[2]}（${c.axis_basis[2]}）</p>
+          </div>
+        </div>
+        <details class="reading-note"><summary>读卡口径</summary><ul>
+          <li><b>晷光 / 气盛 / 物候</b>：分别记日照长短、当令气机盛衰、动植物候应，0–100 为相对刻度，非绝对物理量。</li>
+          <li><b>阳极</b>：依太阳黄经按 50 + 22·sin(黄经) 精算，春分秋分 50:50，夏至 72:28，冬至 28:72，与晷光不是同一指标。</li>
+          <li><b>六气圆章</b>：风、君火、相火、湿、燥、寒为固定盛衰槽位，便于跨卡比对，非六步主客气顺序。</li>
+        </ul></details>
+      </div>`;
+    return d;
   }
-
-  function placeDetail(i) {
-    const d = detailRows[Math.floor(i / 3)].el;
-    const anchor = window.innerWidth <= 900
-      ? cells[i]
-      : cells[Math.min(Math.floor(i / 3) * 3 + 2, cells.length - 1)];
-    anchor.insertAdjacentElement("afterend", d);
-  }
-
-  function hideDetails() {
-    detailRows.forEach(r => { r.el.hidden = true; });
-    document.querySelectorAll(".ruler-tick.on").forEach(el => el.classList.remove("on"));
-  }
-
-  function activate(i) {
-    if (active === i) {
-      cells[i].querySelector(".card").classList.remove("flipped");
-      cells[i].classList.remove("active");
-      active = -1;
-      hideDetails();
-      hintState.textContent = "当前未选卡片";
-      return;
-    }
-    cells.forEach((cell, k) => {
-      cell.querySelector(".card").classList.toggle("flipped", k === i);
-      cell.classList.toggle("active", k === i);
-    });
+  function activate(i){
+    const cell = slots[i];
+    const wrap = cell.querySelector(".card-wrap");
+    if(active === i){ closeDetail(); return; }
+    closeDetail();
+    cell.classList.add("active");
+    wrap.classList.add("sweep","flipped");
+    setTimeout(()=>wrap.classList.remove("sweep"), 820);
     active = i;
-    const c = CARDS[i];
-    hideDetails();
-    const d = detailRows[Math.floor(i / 3)].el;
-    d.innerHTML = renderCommentary(c);
-    placeDetail(i);
-    d.hidden = false;
-    const ticks = document.querySelectorAll(".ruler-tick.spring");
-    if (ticks[i]) ticks[i].classList.add("on");
-    hintState.innerHTML = `已展开 <b>${c.term} · ${c.hero}</b> 气义面，笺注见卡片下方`;
+    detail = renderCommentary(CARDS[i]);
+    cell.insertAdjacentElement("afterend", detail);
+    selectTerm(i, true);
   }
 
-  CARDS.forEach((c, i) => {
+  CARDS.forEach((c,i)=>{
     const cell = document.createElement("div");
-    cell.className = "card-cell";
+    cell.className = "card-slot card-cell";
     cell.innerHTML = `
-      <div class="card-wrap" role="button" tabindex="0" aria-label="单击反转查看 ${c.term} 更多信息">
+      <div class="rail"><span class="num">第${CN[i]}气</span><span>${c.qizi}</span></div>
+      <div class="card-wrap" role="button" tabindex="0" aria-label="单击启封查看 ${c.term} 更多信息">
         <div class="card">
-          <div class="face front"><img src="${c.img.single}" alt="${c.term}·${c.hero} 全信息卡面" /></div>
+          <div class="face front"><img src="${c.img.single}" alt="${c.term}·${c.hero} 全信息器象面" /></div>
           <div class="face back"><img src="${c.img.back}" alt="${c.term}·${c.hero} 气义面" /></div>
         </div>
       </div>
-      <div class="card-caption"><span class="cn-index">第${CN[i]}气</span>${c.term} · ${c.hero}<span class="active-tag">笺注已展开</span></div>`;
-    const wrap = cell.querySelector(".card-wrap");
-    wrap.addEventListener("click", () => activate(i));
-    wrap.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(i); }
+      <div class="card-caption">${c.term} · ${c.hero}<small>${c.date}</small></div>
+      <div class="card-object">${c.artifact}</div>`;
+    const w = cell.querySelector(".card-wrap");
+    w.addEventListener("click", ()=>activate(i));
+    w.addEventListener("keydown", e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();activate(i);}
     });
+    cell.style.animationDelay = (i%3*110) + "ms";
+    slots.push(cell);
     grid.appendChild(cell);
-    cells.push(cell);
-    if (i % 3 === 2 || i === CARDS.length - 1) {
-      const d = document.createElement("section");
-      d.className = "commentary";
-      d.hidden = true;
-      d.setAttribute("aria-live", "polite");
-      detailRows.push({ el: d, row: Math.floor(i / 3) });
-    }
   });
 
-  window.addEventListener("resize", () => { if (active >= 0) placeDetail(active); });
+  /* 年度运势产品入口：填 spring_data.js 的 year.annualUrl 即自动生效 */
+  function openAnnual(){
+    if(Y.annualUrl) window.open(Y.annualUrl, "_blank");
+    else $("annualNote").textContent = "个人八字／星盘年度运势入口待接入";
+  }
+  $("btnAnnual").addEventListener("click", openAnnual);
+  if(Y.annualUrl){
+    $("annualNote").innerHTML = `<button class="text-btn" type="button">个人年度运势 →</button>`;
+    $("annualNote").querySelector("button").addEventListener("click", openAnnual);
+  }
+
+  buildDial();
+  setDialAngle(0, true);
 })();
 </script>
 </body>
