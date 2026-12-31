@@ -89,16 +89,19 @@ body::before{
 }
 #dial{width:100%;max-width:600px;height:auto;display:block;touch-action:none;cursor:grab;user-select:none}
 #dial.dragging{cursor:grabbing}
-#dialRot{transform-origin:300px 300px;transition:transform .9s cubic-bezier(.22,1,.36,1)}
-#dial.dragging #dialRot,#dialRot.free{transition:none}
+/* 旋转统一由 SVG transform 属性驱动（绕 300,300），严禁在此叠加 CSS transform-origin / transition，
+   否则 CSS 与 SVG 两套旋转中心会叠乘，导致盘面绕错误中心公转并飞出视口 */
+#dialRot{will-change:transform}
 .dial-tick{stroke:var(--line);stroke-width:1}
 .dial-tick.major{stroke:var(--jade-2);stroke-width:1.6}
 .dial-tick.spring{stroke:var(--jade);stroke-width:2.2}
 .dial-qi{font-family:var(--kai);font-size:22px;fill:var(--ink-2);cursor:pointer;transition:fill .3s,font-size .3s}
 .dial-qi.spring{fill:var(--ink)}
 .dial-qi:hover{fill:var(--jade);font-size:26px}
+.dial-qi.at-needle{fill:var(--cinnabar);font-size:27px}
 .dial-center-qi{font-family:var(--kai);font-size:74px;fill:var(--ink);letter-spacing:.02em;pointer-events:none}
 .dial-center-name{font-family:var(--kai);font-size:20px;fill:var(--jade);letter-spacing:.28em;pointer-events:none}
+.dial-dou-note{font-family:var(--kai);font-size:14px;fill:var(--ink-3);letter-spacing:.18em;pointer-events:none}
 .dial-needle{fill:var(--cinnabar)}
 .dial-ghost{stroke:var(--ink-3);stroke-width:1.1;fill:none;opacity:.55}
 .dial-star{fill:var(--ink);opacity:.72}
@@ -465,39 +468,61 @@ footer{
       t.textContent = QIZI[i];
       t.dataset.i = i;
       dialLabels.push({el:t, x:+tp[0].toFixed(2), y:+tp[1].toFixed(2)});
-      t.addEventListener("click", e => { e.stopPropagation(); selectTerm(i, true); });
+      t.addEventListener("click", e => { if(e.detail === 0){ e.stopPropagation(); selectTerm(i, true); } });
     }
 
     /* 内圈：北斗七星与斗柄示意，落在中心圆与气字环之间 */
     const big = [[170,175],[190,205],[222,212],[238,188],[264,164],[286,142],[312,126]];
     svg("polyline",{points:big.map(p=>p.join(",")).join(" "),class:"dial-ghost"},rot);
     big.forEach(([x,y],k)=>svg("circle",{cx:x,cy:y,r:k===4?4:3.1,class:"dial-star"},rot));
-    svg("circle",{cx:312,cy:126,r:4.5,fill:"var(--cinnabar)"},rot);
+    svg("circle",{id:"dialDouStar",cx:312,cy:126,r:4.5,fill:"var(--cinnabar)"},rot);
     svg("circle",{cx:312,cy:126,r:9,fill:"none",stroke:"rgba(166,60,46,.45)","stroke-width":1},rot);
-    const lbl = svg("text",{x:300,y:472,class:"dial-center-name","text-anchor":"middle"},rot);
-    lbl.textContent = "斗柄所指";
 
-    /* 中心固定读数：不随盘旋转 */
+    /* 中心固定读数与衡位指针：不随盘旋转 */
     const fixed = svg("g",{},dial);
     svg("circle",{cx:300,cy:300,r:96,fill:"var(--paper)",stroke:"rgba(30,37,40,.14)"},fixed);
     svg("circle",{cx:300,cy:300,r:90,fill:"none",stroke:"rgba(70,105,94,.22)","stroke-width":1},fixed);
     svg("path",{d:"M 300 18 L 292 2 L 308 2 Z",class:"dial-needle"},dial);
     svg("line",{x1:300,y1:2,x2:300,y2:18,stroke:"var(--cinnabar)","stroke-width":1.5},dial);
-    const cq = svg("text",{id:"dialQi",x:300,y:304,class:"dial-center-qi","text-anchor":"middle","dominant-baseline":"central"},fixed);
-    const cn = svg("text",{id:"dialName",x:300,y:352,class:"dial-center-name","text-anchor":"middle"},fixed);
-    cq.textContent = "艮"; cn.textContent = "立春";
+    const cq = svg("text",{id:"dialQi",x:300,y:294,class:"dial-center-qi","text-anchor":"middle","dominant-baseline":"central"},fixed);
+    const cn = svg("text",{id:"dialName",x:300,y:348,class:"dial-center-name","text-anchor":"middle"},fixed);
+    const dn = svg("text",{id:"dialDou",x:300,y:380,class:"dial-dou-note","text-anchor":"middle"},fixed);
+    cq.textContent = "艮"; cn.textContent = "立春"; dn.textContent = "斗柄指艮";
   }
 
-  function setDialAngle(deg, instant){
+  /* 统一旋转：仅用 SVG transform 属性绕 (300,300) 旋转，缓动/惯性/吸附全部由 JS 驱动 */
+  let dialAnim = 0;
+  function cancelDialAnim(){
+    if(dialAnim){ cancelAnimationFrame(dialAnim); dialAnim = 0; }
+  }
+  function shortest(a){ return ((a + 540) % 360) - 180; }
+  function setDialAngle(deg){
     angle = deg;
-    $("dialRot").setAttribute("transform", `rotate(${deg} 300 300)`);
-    dialLabels.forEach(o => o.el.setAttribute("transform", `rotate(${-deg} ${o.x} ${o.y})`));
+    const w = Math.abs(deg) > 3600 ? deg % 360 : deg;
+    $("dialRot").setAttribute("transform", `rotate(${w} 300 300)`);
+    dialLabels.forEach(o => o.el.setAttribute("transform", `rotate(${-w} ${o.x} ${o.y})`));
     const idx = ((Math.round(-deg / 15) % 24) + 24) % 24;
     dialIndex = idx;
+    dialLabels.forEach((o,i)=>o.el.classList.toggle("at-needle", i === idx));
     const c = CARDS[idx];
     $("dialQi").textContent = c ? c.qizi : QIZI[idx];
     $("dialName").textContent = c ? c.term : (idx < 6 ? "春" : idx < 12 ? "夏" : idx < 18 ? "秋" : "冬");
+    $("dialDou").textContent = "斗柄指" + QIZI[idx];
     if(c) renderReadout(c);
+  }
+  function animateDialTo(target, dur = 760){
+    cancelDialAnim();
+    const from = angle, delta = shortest(target - from);
+    if(Math.abs(delta) < 0.05){ setDialAngle(from + delta); return; }
+    const t0 = performance.now();
+    const frame = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      setDialAngle(from + delta * e);
+      if(p < 1) dialAnim = requestAnimationFrame(frame);
+      else dialAnim = 0;
+    };
+    dialAnim = requestAnimationFrame(frame);
   }
 
   function renderReadout(c){
@@ -514,39 +539,58 @@ footer{
   }
 
   function selectTerm(i, fromDial){
-    const target = -i * 15;
-    const delta = ((((target - angle + 540) % 360) + 360) % 360) - 180;
-    setDialAngle(angle + delta);
+    animateDialTo(-i * 15, 760);
     if(!fromDial && i < CARDS.length) locateCard(i);
   }
 
-  /* 拖拽 + 惯性 + 吸附 */
-  let drag = null, vx = 0, lastT = 0;
-  dial.addEventListener("pointerdown", e => {
+  /* 表盘式拖拽：按指针相对圆心的角度拨盘，而非水平位移；松手后惯性 + 吸附 15° 刻度 */
+  let drag = null, vx = 0;
+  function pointerDeg(e){
+    const r = dial.getBoundingClientRect();
+    return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+  }
+  function stopTour(){
+    if(!tour) return;
     tour = false;
-    drag = {x:e.clientX, start:angle, moved:false};
-    vx = 0; lastT = performance.now();
+    cancelAnimationFrame(tourRAF);
+    $("btnTour").textContent = "循时巡转";
+  }
+  dial.addEventListener("pointerdown", e => {
+    const r = dial.getBoundingClientRect();
+    const dist = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) / r.width * 600;
+    if(dist < 104) return; // 中心固定读数区不拨盘，避免小半径角度跳变
+    stopTour();
+    cancelDialAnim();
+    drag = {last:pointerDeg(e), moved:false, lastT:performance.now(),
+      qi: e.target && e.target.dataset && e.target.dataset.i !== undefined ? +e.target.dataset.i : -1};
+    vx = 0;
     dial.classList.add("dragging");
     dial.setPointerCapture(e.pointerId);
   });
   dial.addEventListener("pointermove", e => {
     if(!drag) return;
-    const dx = e.clientX - drag.x;
-    if(Math.abs(dx) > 3) drag.moved = true;
-    const now = performance.now(), dt = Math.max(8, now - lastT);
-    vx = (dx * 0.34) / dt;
-    lastT = now;
-    setDialAngle(drag.start + dx * 0.34, true);
+    const now = performance.now(), dt = now - drag.lastT;
+    const p = pointerDeg(e);
+    const d = shortest(p - drag.last);
+    drag.last = p; drag.lastT = now;
+    if(Math.abs(d) < 0.02) return;
+    drag.moved = true;
+    const inst = dt > 120 ? 0 : d / Math.max(8, dt); // 停顿后清零，避免残留惯性
+    vx = vx * 0.55 + inst * 0.45;
+    setDialAngle(angle + d);
   });
   function endDrag(){
     if(!drag) return;
-    const moved = drag.moved;
+    const moved = drag.moved, qi = drag.qi;
     drag = null;
     dial.classList.remove("dragging");
     if(moved){
-      let projected = angle + vx * 220;
-      let snap = Math.round(projected / 15) * 15;
-      setDialAngle(snap);
+      const inertia = Math.max(-48, Math.min(48, vx * 140));
+      const snap = Math.round((angle + inertia) / 15) * 15;
+      animateDialTo(snap, 620);
+    } else if(qi >= 0){
+      // 指针捕获后 click 不会派发到气字本身，这里直接处理点选
+      selectTerm(qi, true);
     }
   }
   dial.addEventListener("pointerup", endDrag);
@@ -567,22 +611,18 @@ footer{
     }
   });
   $("btnTour").addEventListener("click", ()=>{
-    tour = !tour;
-    $("btnTour").textContent = tour ? "停 驻" : "循时巡转";
-    if(tour){
-      $("dialRot").classList.add("free");
-      let last = performance.now();
-      const step = now => {
-        if(!tour) return;
-        const dt = Math.min(60, now - last); last = now;
-        setDialAngle(angle - dt * 0.014, true);
-        tourRAF = requestAnimationFrame(step);
-      };
+    if(tour){ stopTour(); return; }
+    tour = true;
+    $("btnTour").textContent = "停 驻";
+    cancelDialAnim();
+    let last = performance.now();
+    const step = now => {
+      if(!tour) return;
+      const dt = Math.min(60, now - last); last = now;
+      setDialAngle(angle - dt * 0.014);
       tourRAF = requestAnimationFrame(step);
-    } else {
-      $("dialRot").classList.remove("free");
-      cancelAnimationFrame(tourRAF);
-    }
+    };
+    tourRAF = requestAnimationFrame(step);
   });
 
   /* 岁次牒 */
@@ -690,7 +730,7 @@ footer{
   }
 
   buildDial();
-  setDialAngle(0, true);
+  setDialAngle(0);
 })();
 </script>
 </body>
