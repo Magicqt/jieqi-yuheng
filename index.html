@@ -6,245 +6,399 @@
 <title>节气玉衡 · 2027 丁未</title>
 <style>
   :root {
-    --bg: #070e1a;
-    --panel: rgba(13, 25, 42, .82);
-    --gold: #e8c88a;
-    --gold-dim: #a88954;
-    --gold-line: rgba(216, 180, 110, .28);
-    --ink: #efe7d4;
-    --muted: #b3bdcc;
-    --faint: #8a98ad;
-    /* 全站仿楷体 */
+    /* 墨蓝夜宣 · 素绢 · 鎏金 · 一处朱砂 */
+    --night: #070e1a;
+    --night-2: #0b1626;
+    --silk: #efe7d4;
+    --silk-dim: #b9c2cf;
+    --silk-faint: #8695a9;
+    --gold: #e4c68e;
+    --gold-dim: #a98b56;
+    --hairline: rgba(216, 180, 110, .22);
+    --hairline-soft: rgba(216, 180, 110, .12);
+    --cinnabar: #b33a2b;
+    --jade: #7f9b8e;
     --kai: "KaiTi", "STKaiti", "楷体", "华文楷体", "FangSong", "仿宋", serif;
+    --latin: "Times New Roman", Georgia, serif;
+    --ease: cubic-bezier(.22, .8, .22, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     min-height: 100vh;
     background:
-      radial-gradient(ellipse 62% 42% at 50% 3%, rgba(62, 96, 148, .22), transparent 72%),
-      radial-gradient(ellipse 52% 34% at 50% 62%, rgba(168, 137, 84, .08), transparent 75%),
-      linear-gradient(180deg, #060c17 0%, var(--bg) 48%, #050a13 100%);
-    color: var(--ink);
+      radial-gradient(ellipse 70% 48% at 50% 0%, rgba(58, 92, 142, .18), transparent 74%),
+      radial-gradient(ellipse 60% 34% at 50% 100%, rgba(127, 155, 142, .06), transparent 76%),
+      linear-gradient(180deg, #060c17 0%, var(--night) 46%, #050a13 100%);
+    color: var(--silk);
     font-family: var(--kai);
+    font-size: 17px;
     line-height: 1.95;
     overflow-x: hidden;
   }
+  /* 极淡绢纹：低透明度质感铺垫，不抢主体 */
   body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .55;
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .22;
     background-image:
-      radial-gradient(1px 1px at 8% 12%, #f3dcaa, transparent),
-      radial-gradient(1.5px 1.5px at 21% 28%, #cfe0ff, transparent),
-      radial-gradient(1px 1px at 34% 9%, #f3dcaa, transparent),
-      radial-gradient(1px 1px at 47% 21%, #fff5df, transparent),
-      radial-gradient(1.5px 1.5px at 62% 14%, #cfe0ff, transparent),
-      radial-gradient(1px 1px at 78% 26%, #f3dcaa, transparent),
-      radial-gradient(1px 1px at 91% 11%, #fff5df, transparent),
-      radial-gradient(1px 1px at 14% 54%, #cfe0ff, transparent),
-      radial-gradient(1.5px 1.5px at 86% 58%, #f3dcaa, transparent),
-      radial-gradient(1px 1px at 6% 82%, #f3dcaa, transparent),
-      radial-gradient(1px 1px at 29% 91%, #cfe0ff, transparent),
-      radial-gradient(1.5px 1.5px at 72% 86%, #fff5df, transparent),
-      radial-gradient(1px 1px at 95% 76%, #cfe0ff, transparent);
+      repeating-linear-gradient(0deg, rgba(239, 231, 212, .022) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(239, 231, 212, .016) 0 1px, transparent 1px 6px);
   }
-  .page { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 52px 30px 90px; }
+  .page { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 0 52px 96px; }
+  .latin { font-family: var(--latin); text-transform: uppercase; letter-spacing: .24em; font-size: 13px; color: var(--gold-dim); }
 
-  /* 顶部 */
-  .hero { text-align: center; padding: 12px 0 32px; }
-  .eyebrow { font-size: 15px; letter-spacing: .32em; color: var(--gold-dim); }
-  h1 {
-    margin-top: 14px; font-size: clamp(38px, 5.2vw, 56px); font-weight: 400;
-    letter-spacing: .26em; color: var(--gold); text-shadow: 0 0 28px rgba(232, 200, 138, .16);
+  /* ── 中轴天头：左三 · 中题 · 右三 ── */
+  .masthead {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 26px 0 22px; border-bottom: 1px solid var(--hairline);
+    position: relative;
   }
-  .sub { margin-top: 12px; font-size: 18px; letter-spacing: .1em; color: var(--muted); }
-  .hero-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 26px; }
-  button, a.btn { font-family: inherit; cursor: pointer; text-decoration: none; transition: all .28s ease; }
-  .ghost {
-    background: rgba(232, 200, 138, .04); color: var(--gold-dim);
-    border: 1px solid var(--gold-line); border-radius: 999px; padding: 11px 28px;
-    font-size: 16px; letter-spacing: .14em;
+  .masthead::after {
+    content: ""; position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%);
+    width: 96px; height: 1px; background: var(--gold);
   }
-  .ghost:hover, .ghost.active { color: var(--gold); border-color: var(--gold); background: rgba(232, 200, 138, .12); }
-  .gold-btn {
-    background: linear-gradient(135deg, rgba(232, 200, 138, .22), rgba(168, 137, 84, .12));
-    color: var(--gold); border: 1px solid rgba(232, 200, 138, .55); border-radius: 999px;
-    padding: 11px 30px; font-size: 16px; letter-spacing: .14em;
-    box-shadow: 0 0 22px rgba(232, 200, 138, .1);
+  .mast-left { font-size: 15px; letter-spacing: .18em; color: var(--silk-faint); }
+  .mast-center { font-size: 24px; letter-spacing: .34em; color: var(--gold); padding-left: .34em; }
+  .mast-right { display: flex; justify-content: flex-end; align-items: center; gap: 26px; flex-wrap: wrap; }
+  .mast-right a {
+    color: var(--silk-faint); text-decoration: none; font-size: 15px; letter-spacing: .16em;
+    transition: color .35s var(--ease);
   }
-  .gold-btn:hover { background: rgba(232, 200, 138, .28); box-shadow: 0 0 28px rgba(232, 200, 138, .2); }
-  .gold-btn.pending { color: var(--muted); border-color: var(--gold-line); box-shadow: none; background: rgba(232, 200, 138, .05); }
-  .annual-note { margin-top: 12px; font-size: 15px; color: var(--faint); letter-spacing: .04em; }
+  .mast-right a:hover { color: var(--gold); }
+  .mast-right .mast-annual {
+    color: var(--gold-dim); border-bottom: 1px solid var(--hairline); padding-bottom: 2px;
+    cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0;
+    font-family: inherit; font-size: 15px; letter-spacing: .16em;
+  }
+  .mast-right .mast-annual:hover { color: var(--gold); border-bottom-color: var(--gold); }
 
-  /* 年运总纲 */
+  /* ── 卷首：不对称编辑式栅格 · 一屏只讲一件事 ── */
+  .frontispiece {
+    display: grid; grid-template-columns: 62px minmax(0, 1fr) 340px;
+    gap: 52px; align-items: center;
+    padding: 108px 0 100px; position: relative;
+  }
+  .title-slip {
+    align-self: start; margin-top: 18px;
+    writing-mode: vertical-rl; text-orientation: upright;
+    font-size: 17px; letter-spacing: .42em; color: var(--gold-dim);
+    padding-left: 16px; border-left: 1px solid var(--hairline);
+    min-height: 260px;
+  }
+  .front-main { position: relative; }
+  .front-eyebrow { margin-bottom: 26px; }
+  .front-main h1 {
+    font-size: clamp(56px, 7.4vw, 96px); font-weight: 400; line-height: 1.22;
+    letter-spacing: .14em; color: var(--silk); position: relative; display: inline-block;
+  }
+  .front-main h1 span { color: var(--gold); }
+  /* 唯一朱砂印：全站每屏最多一处 */
+  .seal {
+    display: inline-grid; grid-template-columns: 1fr 1fr; place-items: center;
+    width: 56px; height: 56px; margin-left: 22px; vertical-align: middle;
+    background: var(--cinnabar); color: #f6efe3;
+    font-size: 18px; line-height: 1; letter-spacing: 0;
+    border: 1px solid rgba(246, 239, 227, .28);
+    box-shadow: inset 0 0 0 2px rgba(179, 58, 43, .9), inset 0 0 0 3px rgba(246, 239, 227, .22);
+    transform: rotate(-2deg);
+  }
+  .front-sub {
+    margin-top: 28px; font-size: 19px; letter-spacing: .1em; color: var(--silk-dim);
+    max-width: 36em;
+  }
+  .front-rule { margin: 46px 0 34px; width: 100%; max-width: 560px; height: 26px; display: block; }
+  .front-actions { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
+  .line-btn {
+    background: none; border: 0; border-bottom: 1px solid var(--hairline);
+    color: var(--gold-dim); font-family: inherit; font-size: 17px; letter-spacing: .16em;
+    padding: 6px 0 8px; cursor: pointer; transition: color .35s var(--ease), border-color .35s var(--ease);
+  }
+  .line-btn:hover, .line-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .line-btn.pending { color: var(--silk-faint); }
+  .annual-note { margin-top: 18px; font-size: 15px; color: var(--silk-faint); letter-spacing: .04em; }
+  .front-figure { position: relative; display: flex; justify-content: center; align-items: center; }
+  .front-figure svg { width: 100%; max-width: 336px; height: auto; display: block; }
+
+  /* ── 卷册展开 · 年运总纲 ── */
   .year-panel {
-    margin: 6px auto 38px; padding: 32px 36px; max-width: 1000px;
-    background: var(--panel); border: 1px solid var(--gold-line); border-radius: 4px;
-    position: relative; animation: fadeUp .4s ease;
+    margin: 0 0 104px; padding: 44px 0 40px;
+    border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+    position: relative; animation: inkSettle .55s var(--ease) both;
   }
   .year-panel::before, .year-panel::after {
-    content: ""; position: absolute; left: 10px; right: 10px; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(232, 200, 138, .28), transparent);
+    content: ""; position: absolute; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--hairline), transparent);
   }
   .year-panel::before { top: 5px; } .year-panel::after { bottom: 5px; }
-  .year-title { text-align: center; font-size: 28px; letter-spacing: .2em; color: var(--gold); margin: 4px 0 8px; }
-  .year-desc { text-align: center; font-size: 16px; color: var(--muted); letter-spacing: .06em; margin-bottom: 24px; }
-  .year-facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-  .chip {
-    border: 1px solid var(--gold-line); border-radius: 2px; padding: 7px 18px;
-    font-size: 16px; letter-spacing: .06em; color: var(--ink); background: rgba(232, 200, 138, .05);
+  .year-head { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 52px; align-items: start; }
+  .year-slip {
+    writing-mode: vertical-rl; text-orientation: upright; font-size: 16px; letter-spacing: .36em;
+    color: var(--gold-dim); padding-left: 14px; border-left: 1px solid var(--hairline);
   }
-  .chip b { color: var(--gold); font-weight: 400; }
+  .year-title { font-size: 30px; letter-spacing: .2em; color: var(--gold); font-weight: 400; margin: 8px 0 8px; }
+  .year-desc { font-size: 16px; color: var(--silk-dim); margin-bottom: 28px; }
+  .year-facts { display: flex; flex-wrap: wrap; gap: 0 32px; margin-bottom: 30px; }
+  .year-fact { border-left: 1px solid var(--hairline); padding-left: 16px; margin-bottom: 12px; }
+  .year-fact span { display: block; font-size: 14px; letter-spacing: .2em; color: var(--silk-faint); }
+  .year-fact b { display: block; font-size: 19px; font-weight: 400; color: var(--gold); letter-spacing: .08em; }
   table.steps { width: 100%; border-collapse: collapse; font-size: 16px; }
-  table.steps th, table.steps td {
-    padding: 11px 12px; text-align: left; border-bottom: 1px solid rgba(216, 180, 110, .14);
-  }
-  table.steps th { color: var(--gold-dim); font-weight: 400; letter-spacing: .1em; font-size: 15px; }
-  table.steps td { color: var(--muted); }
-  table.steps tr.is-spring td { color: var(--ink); background: rgba(232, 200, 138, .05); }
-  table.steps td:first-child { color: var(--gold); letter-spacing: .06em; }
+  table.steps th, table.steps td { padding: 12px 12px; text-align: left; border-bottom: 1px solid var(--hairline-soft); }
+  table.steps th { color: var(--gold-dim); font-weight: 400; letter-spacing: .16em; font-size: 15px; }
+  table.steps td { color: var(--silk-dim); }
+  table.steps tr.is-spring td { color: var(--silk); background: rgba(228, 198, 142, .045); }
+  table.steps td:first-child { color: var(--gold); letter-spacing: .08em; }
 
-  /* 操作提示 */
-  .hint-bar {
-    display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
-    margin: 0 0 38px; padding: 12px 28px;
-    border: 1px solid var(--gold-line); border-radius: 999px;
-    background: rgba(232, 200, 138, .04); font-size: 16px; letter-spacing: .1em; color: var(--muted);
+  /* ── 二十四气圭表横尺：结构即内容 ── */
+  .solar-ruler {
+    border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+    padding: 26px 0 22px; margin-bottom: 56px;
   }
-  .hint-bar b { color: var(--gold); font-weight: 400; }
-  .hint-bar .sep { color: var(--gold-dim); }
+  .ruler-bar { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 0; position: relative; }
+  .ruler-tick {
+    position: relative; text-align: center; padding: 0 0 6px; cursor: default;
+    color: var(--silk-faint); font-size: 15px; letter-spacing: .06em;
+  }
+  .ruler-tick::before {
+    content: ""; display: block; width: 1px; height: 14px; margin: 0 auto 8px;
+    background: var(--hairline); transition: height .35s var(--ease), background .35s var(--ease);
+  }
+  .ruler-tick.spring { color: var(--gold); cursor: pointer; }
+  .ruler-tick.spring::before { height: 22px; background: var(--gold-dim); }
+  .ruler-tick.spring:hover::before, .ruler-tick.spring.on::before { height: 30px; background: var(--gold); }
+  .ruler-tick.spring:hover, .ruler-tick.spring.on { color: var(--silk); }
+  .ruler-labels { display: flex; justify-content: space-between; margin-top: 12px; }
+  .ruler-labels span { font-size: 14px; letter-spacing: .22em; color: var(--silk-faint); }
+  .ruler-labels span:first-child { color: var(--gold-dim); }
 
-  /* 四季分区 */
-  .season { margin-bottom: 60px; }
+  /* ── 展阅提示：细线眉题，不做胶囊 ── */
+  .reading-hint {
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    margin-bottom: 76px; font-size: 16px; letter-spacing: .12em; color: var(--silk-dim);
+  }
+  .reading-hint::before { content: ""; width: 42px; height: 1px; background: var(--gold); }
+  .reading-hint b { color: var(--gold); font-weight: 400; }
+  .reading-hint .sep { color: var(--gold-dim); }
+
+  /* ── 四季册页 ── */
+  .season { margin-bottom: 112px; scroll-margin-top: 30px; }
   .season-head {
-    display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap;
-    padding-bottom: 14px; margin-bottom: 30px;
-    border-bottom: 1px solid var(--gold-line); position: relative;
+    display: grid; grid-template-columns: 62px minmax(0, 1fr) auto;
+    gap: 52px; align-items: start;
+    padding-bottom: 22px; margin-bottom: 42px;
+    border-bottom: 1px solid var(--hairline); position: relative;
   }
   .season-head::after {
     content: ""; position: absolute; left: 0; bottom: -1px; width: 112px; height: 1px; background: var(--gold);
   }
-  .season-glyph { font-size: 40px; color: var(--gold); letter-spacing: .08em; line-height: 1; }
-  .season-name { font-size: 27px; letter-spacing: .2em; color: var(--ink); }
-  .season-terms { font-size: 16px; letter-spacing: .12em; color: var(--faint); margin-left: auto; }
+  .season-glyph {
+    writing-mode: vertical-rl; text-orientation: upright;
+    font-size: 40px; line-height: 1.1; letter-spacing: .1em; color: var(--gold);
+    padding-left: 16px; border-left: 1px solid var(--hairline);
+  }
+  .season-name { font-size: 30px; letter-spacing: .22em; color: var(--silk); line-height: 1.4; }
+  .season-terms { display: block; margin-top: 8px; font-size: 16px; letter-spacing: .14em; color: var(--silk-faint); }
   .season-state {
-    font-size: 15px; letter-spacing: .12em; color: var(--gold-dim);
-    border: 1px solid var(--gold-line); padding: 3px 14px; border-radius: 2px;
+    font-size: 15px; letter-spacing: .14em; color: var(--gold-dim);
+    border-bottom: 1px solid var(--hairline); padding-bottom: 3px; margin-top: 8px;
   }
 
-  /* 2 行 3 列卡片网格 */
-  .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 30px; }
+  /* 2 行 3 列展陈：无重投影、无圆角描边，靠发丝线与留白立秩序 */
+  .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 54px 34px; }
   .card-wrap {
     perspective: 1900px; width: 100%; aspect-ratio: 2 / 3;
-    cursor: pointer; border-radius: 10px; outline: none;
-    filter: drop-shadow(0 20px 42px rgba(0, 0, 0, .72));
-    transition: filter .3s ease, transform .3s ease;
+    cursor: pointer; outline: none; position: relative;
+    transition: transform .6s var(--ease);
   }
-  .card-wrap:hover { filter: drop-shadow(0 24px 50px rgba(0, 0, 0, .85)); transform: translateY(-3px); }
-  .card-wrap:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
+  .card-wrap:hover { transform: translateY(-6px); }
+  .card-wrap:focus-visible { outline: 1px solid var(--gold); outline-offset: 8px; }
   .card {
     position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
     transition: transform .9s cubic-bezier(.22, .8, .22, 1);
   }
   .card.flipped { transform: rotateY(180deg); }
   .face {
-    position: absolute; inset: 0; border-radius: 8px; overflow: hidden;
+    position: absolute; inset: 0; overflow: hidden;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    border: 1px solid rgba(232, 200, 138, .24);
+    border: 1px solid rgba(228, 198, 142, .16);
+    transition: border-color .45s var(--ease);
   }
+  .card-wrap:hover .face { border-color: rgba(228, 198, 142, .42); }
   .face img { width: 100%; height: 100%; display: block; object-fit: cover; }
   .face.back { transform: rotateY(180deg); }
   .card-caption {
-    margin-top: 12px; text-align: center; font-size: 17px; letter-spacing: .16em; color: var(--gold-dim);
+    margin-top: 18px; text-align: center; font-size: 17px; letter-spacing: .16em; color: var(--gold-dim);
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .card-caption .cn-index { font-size: 14px; color: var(--silk-faint); letter-spacing: .08em; }
+  .card-caption::before, .card-caption::after {
+    content: ""; width: 22px; height: 1px; background: var(--hairline);
   }
   .card-cell.active .card-caption { color: var(--gold); }
+  .card-cell.active .card-caption::before, .card-cell.active .card-caption::after { background: var(--gold-dim); }
+  .card-cell.active .card-caption .active-tag { color: var(--gold); }
+  .card-caption .active-tag { display: none; font-size: 14px; letter-spacing: .08em; color: var(--gold); }
+  .card-cell.active .card-caption .active-tag { display: inline; }
 
-  /* 未定样季节空区 */
+  /* 未定样季节：八棱花窗留白，不是虚线方框 */
   .empty-season {
-    min-height: 190px; display: flex; align-items: center; justify-content: center;
-    border: 1px dashed rgba(216, 180, 110, .18); border-radius: 4px;
-    font-size: 18px; letter-spacing: .18em; color: var(--faint);
-    background: rgba(13, 25, 42, .32);
+    padding: 58px 0 42px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 20px; color: var(--silk-faint);
   }
+  .window-svg { width: 216px; height: auto; display: block; opacity: .82; }
+  .empty-season .empty-text { font-size: 16px; letter-spacing: .24em; color: var(--silk-faint); }
+  .empty-season .empty-text b { color: var(--gold-dim); font-weight: 400; }
 
-  /* 翻转后紧接卡片下方的文字解说区 */
+  /* ── 翻转后笺注：紧接卡片下方，按行就近展开 ── */
   .commentary {
     grid-column: 1 / -1; width: 100%;
-    margin: 2px 0 16px;
-    background: var(--panel); border: 1px solid var(--gold-line); border-radius: 4px;
-    padding: 32px 38px 28px; position: relative; animation: fadeUp .45s ease .1s both;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+    margin: -6px 0 22px;
+    border-top: 1px solid var(--gold); border-bottom: 1px solid var(--hairline);
+    padding: 40px 0 34px; position: relative; animation: inkSettle .55s var(--ease) both;
   }
-  .card-cell.active .card-caption::after { content: " · 解说已展开于下方"; color: var(--gold); }
   .commentary::before {
     content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 160px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    width: 140px; height: 1px; background: rgba(228, 198, 142, .35);
   }
-  .cm-head { text-align: center; padding-bottom: 24px; border-bottom: 1px solid rgba(216, 180, 110, .16); }
-  .cm-head h2 { margin-top: 10px; font-size: 32px; font-weight: 400; letter-spacing: .2em; color: var(--gold); }
-  .cm-deck { margin-top: 10px; font-size: 16px; letter-spacing: .08em; color: var(--muted); }
-  .cm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 38px; margin-top: 30px; }
-  .cm-block { border-top: 1px solid rgba(216, 180, 110, .26); padding-top: 16px; }
+  .cm-head { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 52px; padding-bottom: 28px; border-bottom: 1px solid var(--hairline-soft); }
+  .cm-slip {
+    writing-mode: vertical-rl; text-orientation: upright; font-size: 16px; letter-spacing: .42em;
+    color: var(--gold-dim); padding-left: 14px; border-left: 1px solid var(--hairline);
+  }
+  .cm-head h2 { margin-top: 8px; font-size: 34px; font-weight: 400; letter-spacing: .2em; color: var(--gold); }
+  .cm-deck { margin-top: 8px; font-size: 16px; letter-spacing: .08em; color: var(--silk-dim); }
+  .cm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 44px; margin-top: 34px; }
+  .cm-block { border-top: 1px solid var(--hairline); padding-top: 16px; }
   .cm-label {
-    font-size: 15px; letter-spacing: .22em; color: var(--gold-dim); margin-bottom: 14px;
-    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; letter-spacing: .24em; color: var(--gold-dim); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 12px;
   }
-  .cm-label::after { content: ""; flex: 1; height: 1px; background: rgba(216, 180, 110, .14); }
-  .cm-block p { font-size: 19px; color: var(--ink); line-height: 2; }
-  .cm-block .soft { font-size: 16px; color: var(--muted); line-height: 1.95; }
+  .cm-label::after { content: ""; flex: 1; height: 1px; background: var(--hairline-soft); }
+  .cm-block p { font-size: 19px; color: var(--silk); line-height: 2; }
+  .cm-block .soft { font-size: 16px; color: var(--silk-dim); line-height: 1.95; }
   .hou-list { list-style: none; }
-  .hou-list li { font-size: 18px; color: var(--ink); padding: 8px 0; border-bottom: 1px dashed rgba(216, 180, 110, .12); }
+  .hou-list li { font-size: 18px; color: var(--silk); padding: 8px 0; border-bottom: 1px dashed var(--hairline-soft); }
   .hou-list li:last-child { border-bottom: none; }
-  .hou-list em { font-style: normal; color: var(--gold); margin-right: 12px; font-size: 15px; letter-spacing: .12em; }
+  .hou-list em { font-style: normal; color: var(--gold); margin-right: 14px; font-size: 15px; letter-spacing: .12em; }
   .star-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
   .star-chips span {
-    font-size: 16px; color: var(--gold); border: 1px solid var(--gold-line);
-    padding: 5px 14px; border-radius: 2px; background: rgba(232, 200, 138, .05);
+    font-size: 16px; color: var(--gold); border-bottom: 1px solid var(--hairline);
+    padding: 3px 2px; letter-spacing: .08em;
   }
-  .artifact-name { font-size: 20px; color: var(--gold); letter-spacing: .08em; margin-bottom: 12px; }
-  .reading-note { margin-top: 32px; border-top: 1px solid rgba(216, 180, 110, .16); padding-top: 20px; }
+  .artifact-name { font-size: 20px; color: var(--gold); letter-spacing: .1em; margin-bottom: 12px; }
+  .reading-note { margin-top: 34px; border-top: 1px solid var(--hairline-soft); padding-top: 20px; }
   .reading-note summary {
-    cursor: pointer; list-style: none; font-size: 16px; letter-spacing: .16em; color: var(--gold-dim);
+    cursor: pointer; list-style: none; font-size: 16px; letter-spacing: .18em; color: var(--gold-dim);
     display: flex; align-items: center; justify-content: space-between;
   }
   .reading-note summary::-webkit-details-marker { display: none; }
   .reading-note summary::after { content: "＋"; font-size: 19px; color: var(--gold); }
   .reading-note[open] summary::after { content: "－"; }
   .reading-note ul { margin-top: 16px; padding-left: 24px; }
-  .reading-note li { font-size: 16px; color: var(--muted); line-height: 2; margin-bottom: 8px; }
+  .reading-note li { font-size: 16px; color: var(--silk-dim); line-height: 2; margin-bottom: 8px; }
   .reading-note li b { color: var(--gold); font-weight: 400; }
 
-  footer { margin-top: 52px; text-align: center; font-size: 15px; color: var(--faint); letter-spacing: .08em; }
+  /* ── 卷尾 ── */
+  footer {
+    margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--hairline);
+    display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    font-size: 15px; color: var(--silk-faint); letter-spacing: .08em;
+  }
+  footer .seal-small {
+    display: inline-block; border: 1px solid var(--cinnabar); color: var(--cinnabar);
+    font-size: 14px; padding: 0 6px; letter-spacing: .1em; margin-right: 10px;
+  }
 
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes inkSettle { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+  @media (max-width: 1080px) {
+    .page { padding: 0 32px 80px; }
+    .frontispiece { grid-template-columns: 48px minmax(0, 1fr); gap: 32px; padding: 76px 0 72px; }
+    .front-figure { grid-column: 2; justify-content: flex-start; }
+    .front-figure svg { max-width: 260px; }
+    .year-head, .cm-head { grid-template-columns: 48px minmax(0, 1fr); gap: 32px; }
+    .season-head { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 32px; }
+  }
   @media (max-width: 900px) {
-    .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+    .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
     .season-terms { width: 100%; margin-left: 0; }
+    .ruler-tick span { display: none; }
+    .ruler-tick.spring span { display: inline; }
   }
   @media (max-width: 600px) {
-    .page { padding: 30px 16px 60px; }
+    .page { padding: 0 22px 60px; }
+    .masthead { grid-template-columns: 1fr auto; gap: 10px; }
+    .mast-left { display: none; }
+    .mast-center { font-size: 20px; }
+    .frontispiece { grid-template-columns: 1fr; gap: 22px; padding: 54px 0 56px; }
+    .title-slip { writing-mode: horizontal-tb; min-height: 0; border-left: 0; border-bottom: 1px solid var(--hairline); padding: 0 0 10px; letter-spacing: .3em; }
+    .front-figure { grid-column: 1; }
+    .seal { width: 48px; height: 48px; margin-left: 12px; font-size: 16px; }
+    .year-head, .cm-head { grid-template-columns: 1fr; gap: 14px; }
+    .year-slip, .cm-slip { writing-mode: horizontal-tb; min-height: 0; border-left: 0; border-bottom: 1px solid var(--hairline); padding: 0 0 8px; }
+    .season-head { grid-template-columns: 40px minmax(0, 1fr); gap: 20px; }
+    .season-state { grid-column: 2; margin-top: 0; justify-self: start; }
     .card-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
-    .cm-grid { grid-template-columns: 1fr; gap: 22px; }
-    .commentary { padding: 24px 18px; }
+    .cm-grid { grid-template-columns: 1fr; gap: 26px; }
+    .commentary { padding: 30px 0 24px; }
     table.steps th:nth-child(4), table.steps td:nth-child(4) { display: none; }
   }
 </style>
 </head>
 <body>
 <main class="page">
-  <header class="hero">
-    <div class="eyebrow">观象授时 · 二十四气 · 2027 丁未</div>
-    <h1>节气玉衡</h1>
-    <p class="sub" id="heroSub"></p>
-    <div class="hero-actions">
-      <button class="ghost" id="btnYear">2027 年运总纲</button>
-      <button class="gold-btn pending" id="btnAnnual">个人年度运势 · 待接入</button>
-    </div>
-    <p class="annual-note" id="annualNote">此入口预留接入「个人八字／星盘年度运势」产品；配置 spring_data.js 中 year.annualUrl 即可跳转</p>
+  <header class="masthead">
+    <div class="mast-left">岁在丁未 · 二〇二七</div>
+    <div class="mast-center">节气玉衡</div>
+    <nav class="mast-right" aria-label="四季导航">
+      <a href="#seasonSpring">春</a><a href="#seasonSummer">夏</a><a href="#seasonAutumn">秋</a><a href="#seasonWinter">冬</a>
+      <button class="mast-annual pending" id="btnAnnual">个人年度运势 · 待接入</button>
+    </nav>
   </header>
+
+  <section class="frontispiece">
+    <aside class="title-slip">观象授时 · 二十四气</aside>
+    <div class="front-main">
+      <div class="latin front-eyebrow">The Twenty-Four Solar Terms · Dingwei 2027</div>
+      <h1>节气<span>玉衡</span><i class="seal" aria-label="丁未岁次朱砂印"><span>丁</span><span>岁</span><span>未</span><span>次</span></i></h1>
+      <p class="front-sub" id="heroSub"></p>
+      <svg class="front-rule" viewBox="0 0 560 26" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 22 C 90 22, 118 6, 186 12 C 246 18, 286 3, 348 10 C 412 17, 464 5, 560 22" fill="none" stroke="rgba(228,198,142,.45)" stroke-width="1"/>
+        <path d="M0 22 C 90 22, 118 6, 186 12 C 246 18, 286 3, 348 10 C 412 17, 464 5, 560 22 L560 26 L0 26 Z" fill="rgba(127,155,142,.08)"/>
+      </svg>
+      <div class="front-actions">
+        <button class="line-btn" id="btnYear">展阅 · 2027 年运总纲</button>
+        <p class="annual-note" id="annualNote">右上角「个人年度运势」预留接入八字／星盘年度运势产品；配置 spring_data.js 中 year.annualUrl 即可跳转</p>
+      </div>
+    </div>
+    <div class="front-figure" aria-hidden="true">
+      <svg viewBox="0 0 340 340">
+        <defs>
+          <radialGradient id="yardGlow"><stop offset="0%" stop-color="rgba(228,198,142,.12)"/><stop offset="100%" stop-color="rgba(228,198,142,0)"/></radialGradient>
+        </defs>
+        <circle cx="170" cy="170" r="158" fill="url(#yardGlow)"/>
+        <circle cx="170" cy="170" r="142" fill="none" stroke="rgba(228,198,142,.22)" stroke-width="1"/>
+        <circle cx="170" cy="170" r="112" fill="none" stroke="rgba(228,198,142,.13)" stroke-width="1"/>
+        <circle cx="170" cy="170" r="70" fill="none" stroke="rgba(228,198,142,.18)" stroke-width="1"/>
+        <!-- 二十四气刻度：每 15° 一格，春 6 气（艮寅甲卯乙辰）加重 -->
+        <g id="rulerCircle"></g>
+        <!-- 斗柄指艮（东北） -->
+        <line x1="170" y1="170" x2="96" y2="96" stroke="rgba(228,198,142,.65)" stroke-width="1.2"/>
+        <circle cx="96" cy="96" r="3.5" fill="#b33a2b"/>
+        <text x="170" y="164" text-anchor="middle" fill="#e4c68e" font-family="KaiTi,STKaiti,serif" font-size="28" letter-spacing="4">玉衡</text>
+        <text x="170" y="192" text-anchor="middle" fill="#8695a9" font-family="KaiTi,STKaiti,serif" font-size="13" letter-spacing="3">斗柄指艮</text>
+      </svg>
+    </div>
+  </section>
 
   <section class="year-panel" id="yearPanel" hidden></section>
 
-  <div class="hint-bar" id="hintBar">
+  <div class="solar-ruler" aria-label="二十四气圭表横尺">
+    <div class="ruler-bar" id="rulerBar"></div>
+    <div class="ruler-labels"><span>春 · 立春至谷雨</span><span>夏</span><span>秋</span><span>冬</span></div>
+  </div>
+
+  <div class="reading-hint" id="hintBar">
     <span>单击卡片<b>反转查看更多信息</b></span>
     <span class="sep">·</span>
     <span id="hintState">当前未选卡片</span>
@@ -253,9 +407,11 @@
   <section class="season" id="seasonSpring">
     <div class="season-head">
       <span class="season-glyph">春</span>
-      <span class="season-name">春季六气 · 定样</span>
-      <span class="season-state">已定样 6 / 6</span>
-      <span class="season-terms">立春 · 雨水 · 惊蛰 · 春分 · 清明 · 谷雨</span>
+      <div>
+        <span class="season-name">春季六气</span>
+        <span class="season-terms">立春 · 雨水 · 惊蛰 · 春分 · 清明 · 谷雨</span>
+      </div>
+      <span class="season-state">定样 6 / 6</span>
     </div>
     <div class="card-grid" id="springGrid"></div>
   </section>
@@ -263,34 +419,70 @@
   <section class="season" id="seasonSummer">
     <div class="season-head">
       <span class="season-glyph">夏</span>
-      <span class="season-name">夏季六气</span>
+      <div>
+        <span class="season-name">夏季六气</span>
+        <span class="season-terms">立夏 · 小满 · 芒种 · 夏至 · 小暑 · 大暑</span>
+      </div>
       <span class="season-state">待定样</span>
-      <span class="season-terms">立夏 · 小满 · 芒种 · 夏至 · 小暑 · 大暑</span>
     </div>
-    <div class="empty-season">夏季六气尚未定样，待续</div>
+    <div class="empty-season">
+      <svg class="window-svg" viewBox="0 0 240 266" aria-hidden="true">
+        <polygon points="51,2 189,2 238,51 238,215 189,264 51,264 2,215 2,51" fill="none" stroke="rgba(228,198,142,.13)" stroke-width="1"/>
+        <polygon points="58,10 182,10 230,58 230,208 182,256 58,256 10,208 10,58" fill="rgba(127,155,142,.035)" stroke="rgba(228,198,142,.34)" stroke-width="1"/>
+        <path d="M34 198 C 76 198, 92 164, 122 174 C 152 184, 172 158, 206 198" fill="none" stroke="rgba(127,155,142,.35)" stroke-width="1"/>
+        <text x="120" y="126" text-anchor="middle" fill="#a98b56" font-family="KaiTi,STKaiti,serif" font-size="34" letter-spacing="4">夏</text>
+        <text x="120" y="158" text-anchor="middle" fill="#8695a9" font-family="KaiTi,STKaiti,serif" font-size="13" letter-spacing="3">待定样</text>
+      </svg>
+      <span class="empty-text"><b>夏</b> · 六气尚未定样，待续</span>
+    </div>
   </section>
 
   <section class="season" id="seasonAutumn">
     <div class="season-head">
       <span class="season-glyph">秋</span>
-      <span class="season-name">秋季六气</span>
+      <div>
+        <span class="season-name">秋季六气</span>
+        <span class="season-terms">立秋 · 处暑 · 白露 · 秋分 · 寒露 · 霜降</span>
+      </div>
       <span class="season-state">待定样</span>
-      <span class="season-terms">立秋 · 处暑 · 白露 · 秋分 · 寒露 · 霜降</span>
     </div>
-    <div class="empty-season">秋季六气尚未定样，待续</div>
+    <div class="empty-season">
+      <svg class="window-svg" viewBox="0 0 240 266" aria-hidden="true">
+        <polygon points="51,2 189,2 238,51 238,215 189,264 51,264 2,215 2,51" fill="none" stroke="rgba(228,198,142,.13)" stroke-width="1"/>
+        <polygon points="58,10 182,10 230,58 230,208 182,256 58,256 10,208 10,58" fill="rgba(127,155,142,.035)" stroke="rgba(228,198,142,.34)" stroke-width="1"/>
+        <path d="M34 198 C 76 198, 92 164, 122 174 C 152 184, 172 158, 206 198" fill="none" stroke="rgba(127,155,142,.35)" stroke-width="1"/>
+        <text x="120" y="126" text-anchor="middle" fill="#a98b56" font-family="KaiTi,STKaiti,serif" font-size="34" letter-spacing="4">秋</text>
+        <text x="120" y="158" text-anchor="middle" fill="#8695a9" font-family="KaiTi,STKaiti,serif" font-size="13" letter-spacing="3">待定样</text>
+      </svg>
+      <span class="empty-text"><b>秋</b> · 六气尚未定样，待续</span>
+    </div>
   </section>
 
   <section class="season" id="seasonWinter">
     <div class="season-head">
       <span class="season-glyph">冬</span>
-      <span class="season-name">冬季六气</span>
+      <div>
+        <span class="season-name">冬季六气</span>
+        <span class="season-terms">立冬 · 小雪 · 大雪 · 冬至 · 小寒 · 大寒</span>
+      </div>
       <span class="season-state">待定样</span>
-      <span class="season-terms">立冬 · 小雪 · 大雪 · 冬至 · 小寒 · 大寒</span>
     </div>
-    <div class="empty-season">冬季六气尚未定样，待续</div>
+    <div class="empty-season">
+      <svg class="window-svg" viewBox="0 0 240 266" aria-hidden="true">
+        <polygon points="51,2 189,2 238,51 238,215 189,264 51,264 2,215 2,51" fill="none" stroke="rgba(228,198,142,.13)" stroke-width="1"/>
+        <polygon points="58,10 182,10 230,58 230,208 182,256 58,256 10,208 10,58" fill="rgba(127,155,142,.035)" stroke="rgba(228,198,142,.34)" stroke-width="1"/>
+        <path d="M34 198 C 76 198, 92 164, 122 174 C 152 184, 172 158, 206 198" fill="none" stroke="rgba(127,155,142,.35)" stroke-width="1"/>
+        <text x="120" y="126" text-anchor="middle" fill="#a98b56" font-family="KaiTi,STKaiti,serif" font-size="34" letter-spacing="4">冬</text>
+        <text x="120" y="158" text-anchor="middle" fill="#8695a9" font-family="KaiTi,STKaiti,serif" font-size="13" letter-spacing="3">待定样</text>
+      </svg>
+      <span class="empty-text"><b>冬</b> · 六气尚未定样，待续</span>
+    </div>
   </section>
 
-  <footer>2027 丁未 · 节气玉衡 · 器物护符系列 · 星位连线依真星表实测</footer>
+  <footer>
+    <span><i class="seal-small">丁未</i>节气玉衡 · 器物护符系列 · 星位连线依真星表实测</span>
+    <span class="latin">In Situ · Observing the Seasons</span>
+  </footer>
 </main>
 
 <script src="spring_data.js"></script>
@@ -305,6 +497,8 @@
     "清明": "A · 天气词｜气清景明为主，植物为辅",
     "谷雨": "A · 天气词｜雨为主，谷苗为辅"
   };
+  const CN = ["壹","贰","叁","肆","伍","陆","柒","捌","玖","拾","拾壹","拾贰","拾叁","拾肆","拾伍","拾陆","拾柒","拾捌","拾玖","贰拾","贰拾壹","贰拾贰","贰拾叁","贰拾肆"];
+  const ALL_TERMS = ["立春","雨水","惊蛰","春分","清明","谷雨","立夏","小满","芒种","夏至","小暑","大暑","立秋","处暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至","小寒","大寒"];
   const $ = id => document.getElementById(id);
   const grid = $("springGrid"), hintState = $("hintState");
   let active = -1, cells = [], detailRows = [];
@@ -323,28 +517,74 @@
     $("btnYear").classList.toggle("active", !p.hidden);
   });
   $("yearPanel").innerHTML = `
-    <div class="eyebrow">年运总纲 · 五运六气</div>
-    <div class="year-title">${Y.ganzhi} · 岁运与六步</div>
-    <div class="year-desc">每年随干支重排岁运、司天在泉与六步主客气，卡面数值随之重算</div>
-    <div class="year-facts">
-      <span class="chip">岁运 <b>${Y.yun}</b></span>
-      <span class="chip">司天 <b>${Y.sitian}</b></span>
-      <span class="chip">在泉 <b>${Y.zaiquan}</b></span>
-      <span class="chip">格局 <b>${Y.pattern}</b></span>
-    </div>
-    <table class="steps">
-      <thead><tr><th>六步</th><th>节气区间</th><th>主气 × 客气</th><th>关系</th><th>气令</th></tr></thead>
-      <tbody>${Y.sixSteps.map((s, i) =>
-        `<tr class="${i < 2 ? 'is-spring' : ''}"><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]}</td></tr>`
-      ).join("")}</tbody>
-    </table>`;
+    <div class="year-head">
+      <div class="year-slip">年运总纲</div>
+      <div>
+        <div class="latin">Yearly Outline · Five Phases &amp; Six Qi</div>
+        <div class="year-title">${Y.ganzhi} · 岁运与六步</div>
+        <div class="year-desc">每年随干支重排岁运、司天在泉与六步主客气，卡面数值随之重算</div>
+        <div class="year-facts">
+          <div class="year-fact"><span>岁运</span><b>${Y.yun}</b></div>
+          <div class="year-fact"><span>司天</span><b>${Y.sitian}</b></div>
+          <div class="year-fact"><span>在泉</span><b>${Y.zaiquan}</b></div>
+          <div class="year-fact"><span>格局</span><b>${Y.pattern}</b></div>
+        </div>
+        <table class="steps">
+          <thead><tr><th>六步</th><th>节气区间</th><th>主气 × 客气</th><th>关系</th><th>气令</th></tr></thead>
+          <tbody>${Y.sixSteps.map((s, i) =>
+            `<tr class="${i < 2 ? 'is-spring' : ''}"><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]}</td></tr>`
+          ).join("")}</tbody>
+        </table>
+      </div>
+    </div>`;
+
+  // 卷首玉衡星轨：24 气刻度，春 6 气加重
+  (function buildRulerCircle() {
+    const g = $("rulerCircle"), ns = "http://www.w3.org/2000/svg";
+    for (let i = 0; i < 24; i++) {
+      const a = (i * 15 - 90) * Math.PI / 180;
+      const spring = i < 6;
+      const r1 = spring ? 122 : 130, r2 = 142;
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", 170 + r1 * Math.cos(a));
+      line.setAttribute("y1", 170 + r1 * Math.sin(a));
+      line.setAttribute("x2", 170 + r2 * Math.cos(a));
+      line.setAttribute("y2", 170 + r2 * Math.sin(a));
+      line.setAttribute("stroke", spring ? "rgba(228,198,142,.78)" : "rgba(228,198,142,.24)");
+      line.setAttribute("stroke-width", spring ? "1.6" : "1");
+      g.appendChild(line);
+    }
+  })();
+
+  // 二十四气圭表横尺：春季 6 气可定位对应卡
+  (function buildRulerBar() {
+    const bar = $("rulerBar");
+    ALL_TERMS.forEach((t, i) => {
+      const el = document.createElement("span");
+      el.className = "ruler-tick" + (i < 6 ? " spring" : "");
+      el.innerHTML = `<span>${t}</span>`;
+      if (i < 6) {
+        el.title = "定位「" + t + "」卡片";
+        el.addEventListener("click", () => {
+          const cell = cells[i];
+          if (!cell) return;
+          if (active !== i) activate(i);
+          cell.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+      bar.appendChild(el);
+    });
+  })();
 
   function renderCommentary(c) {
     return `
       <div class="cm-head">
-        <div class="eyebrow">气义解说 · 第${c.index}气 / 24 · ${c.date}</div>
-        <h2>${c.term} · ${c.hero}</h2>
-        <p class="cm-deck">${c.en} ｜ ${c.step} · ${c.main_qi} × ${c.guest_qi} ｜ 顶部气字「${c.qizi}」</p>
+        <div class="cm-slip">气义笺注</div>
+        <div>
+          <div class="latin">Commentary · No.${c.index} / 24 · ${c.date}</div>
+          <h2>${c.term} · ${c.hero}</h2>
+          <p class="cm-deck">${c.en} ｜ ${c.step} · ${c.main_qi} × ${c.guest_qi} ｜ 顶部气字「${c.qizi}」</p>
+        </div>
       </div>
       <div class="cm-grid">
         <article class="cm-block">
@@ -383,8 +623,6 @@
 
   function placeDetail(i) {
     const d = detailRows[Math.floor(i / 3)].el;
-    // 宽屏（3 列）：解说放在该行最后一张卡之后，跨整行紧贴卡片下方；
-    // 窄屏（2 列 / 1 列）：解说紧跟被点击的那张卡。
     const anchor = window.innerWidth <= 900
       ? cells[i]
       : cells[Math.min(Math.floor(i / 3) * 3 + 2, cells.length - 1)];
@@ -393,6 +631,7 @@
 
   function hideDetails() {
     detailRows.forEach(r => { r.el.hidden = true; });
+    document.querySelectorAll(".ruler-tick.on").forEach(el => el.classList.remove("on"));
   }
 
   function activate(i) {
@@ -415,7 +654,9 @@
     d.innerHTML = renderCommentary(c);
     placeDetail(i);
     d.hidden = false;
-    hintState.innerHTML = `已展开 <b>${c.term} · ${c.hero}</b> 气义面，详细解说见卡片下方`;
+    const ticks = document.querySelectorAll(".ruler-tick.spring");
+    if (ticks[i]) ticks[i].classList.add("on");
+    hintState.innerHTML = `已展开 <b>${c.term} · ${c.hero}</b> 气义面，笺注见卡片下方`;
   }
 
   CARDS.forEach((c, i) => {
@@ -428,7 +669,7 @@
           <div class="face back"><img src="${c.img.back}" alt="${c.term}·${c.hero} 气义面" /></div>
         </div>
       </div>
-      <div class="card-caption">${c.term} · ${c.hero}</div>`;
+      <div class="card-caption"><span class="cn-index">第${CN[i]}气</span>${c.term} · ${c.hero}<span class="active-tag">笺注已展开</span></div>`;
     const wrap = cell.querySelector(".card-wrap");
     wrap.addEventListener("click", () => activate(i));
     wrap.addEventListener("keydown", e => {
