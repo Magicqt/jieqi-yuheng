@@ -89,26 +89,29 @@ body::before{
 }
 #dial{width:100%;max-width:600px;height:auto;display:block;touch-action:none;cursor:grab;user-select:none}
 #dial.dragging{cursor:grabbing}
-/* 旋转统一由 SVG transform 属性驱动（绕 300,300），严禁在此叠加 CSS transform-origin / transition，
-   否则 CSS 与 SVG 两套旋转中心会叠乘，导致盘面绕错误中心公转并飞出视口 */
-#dialRot{will-change:transform}
+/* 方位盘固定不动，仅真实北斗星群绕北天极（300,300）旋转；
+   旋转统一由 SVG transform 属性驱动，严禁叠加 CSS transform-origin / transition */
+#dipper{will-change:transform}
 .dial-tick{stroke:var(--line);stroke-width:1}
 .dial-tick.major{stroke:var(--jade-2);stroke-width:1.6}
 .dial-tick.spring{stroke:var(--jade);stroke-width:2.2}
-.dial-qi{font-family:var(--kai);font-size:22px;fill:var(--ink-2);cursor:pointer;transition:fill .3s,font-size .3s}
+.dial-qi{font-family:var(--kai);font-size:20px;fill:var(--ink-2);cursor:pointer;transition:fill .25s,font-size .25s}
 .dial-qi.spring{fill:var(--ink)}
-.dial-qi:hover{fill:var(--jade);font-size:26px}
-.dial-qi.at-needle{fill:var(--cinnabar);font-size:27px}
-.dial-center-qi{font-family:var(--kai);font-size:74px;fill:var(--ink);letter-spacing:.02em;pointer-events:none}
-.dial-center-name{font-family:var(--kai);font-size:20px;fill:var(--jade);letter-spacing:.28em;pointer-events:none}
-.dial-dou-note{font-family:var(--kai);font-size:14px;fill:var(--ink-3);letter-spacing:.18em;pointer-events:none}
-.dial-needle{fill:var(--cinnabar)}
-.dial-ghost{stroke:var(--ink-3);stroke-width:1.1;fill:none;opacity:.55}
-.dial-star{fill:var(--ink);opacity:.72}
+.dial-qi:hover{fill:var(--jade);font-size:24px}
+.dial-qi.at-needle{fill:var(--cinnabar);font-size:24px}
+.dial-term{font-family:var(--kai);font-size:17px;fill:var(--ink-3);cursor:pointer;letter-spacing:.04em;transition:fill .25s,font-size .25s}
+.dial-term.spring{fill:var(--ink-2)}
+.dial-term:hover{fill:var(--jade);font-size:19px}
+.dial-term.at-needle{fill:var(--cinnabar);font-size:20px}
+.dial-cardinal{font-family:var(--kai);font-size:17px;fill:var(--jade);letter-spacing:.1em;pointer-events:none}
+.dial-pole{font-family:var(--kai);font-size:11px;fill:var(--ink-3);letter-spacing:.1em;pointer-events:none}
+.dial-dipper-line{stroke:var(--ink-2);stroke-width:1.8;fill:none;opacity:.82}
+.dial-dipper-ray{stroke:var(--cinnabar);stroke-width:1.4;fill:none;opacity:.9}
+.dial-star-label{font-family:var(--kai);font-size:13px;fill:var(--ink-2);letter-spacing:.04em;pointer-events:none}
 .dial-band{fill:none;stroke-linecap:butt}
 .dial-hint{
-  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
-  font-size:15px;letter-spacing:.18em;color:var(--ink-3);white-space:nowrap;
+  position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  font-size:14px;letter-spacing:.14em;color:var(--ink-3);white-space:nowrap;
 }
 .readout{
   justify-self:end;align-self:center;width:100%;max-width:300px;
@@ -118,7 +121,7 @@ body::before{
 .readout .term-big{font-size:46px;letter-spacing:.16em;line-height:1.35;margin:6px 0 2px}
 .readout .hero{font-size:20px;letter-spacing:.2em;color:var(--ink-2)}
 .readout .rule{height:1px;background:var(--line);margin:20px 0}
-.readout dl{display:grid;grid-template-columns:64px 1fr;gap:8px 10px;font-size:16px;color:var(--ink-2)}
+.readout dl{display:grid;grid-template-columns:54px 1fr;gap:8px 10px;font-size:15px;color:var(--ink-2)}
 .readout dt{color:var(--ink-3);letter-spacing:.14em}
 .readout dd{color:var(--ink)}
 .readout .axes{display:flex;gap:10px;margin-top:18px;font-size:15px;color:var(--jade)}
@@ -161,6 +164,8 @@ body::before{
 .step-list li em{font-style:normal;color:var(--jade);letter-spacing:.12em}
 .step-list li .dot{width:7px;height:7px;border-radius:50%;background:var(--line);display:inline-block}
 .step-list li.is-spring .dot{background:var(--cinnabar)}
+.breed-note{grid-column:1/-1;border-top:1px solid var(--line-2);padding-top:14px;font-size:15px;color:var(--ink-3);line-height:1.85}
+.breed-note b{color:var(--jade);font-weight:400}
 
 /* ───────── 四季行卷 ───────── */
 .season-scroll{
@@ -348,12 +353,12 @@ footer{
 
     <div class="dial-stage">
       <div class="dial-halo"></div>
-      <svg id="dial" viewBox="0 0 600 600" role="img" aria-label="可拖拽旋转的二十四气玉衡盘"></svg>
-      <div class="dial-hint">拖动玉盘或点节气字 · 对准上方朱砂衡位</div>
+      <svg id="dial" viewBox="-36 -36 672 672" role="img" aria-label="固定方位二十四节气盘与真实北斗七星"></svg>
+      <div class="dial-hint">拖动北斗 · 斗柄指东为春、指南为夏、指西为秋、指北为冬</div>
     </div>
 
     <aside class="readout" aria-live="polite">
-      <div class="kicker">衡位所指</div>
+      <div class="kicker">斗柄所指</div>
       <div class="term-big" id="rdTerm">立春</div>
       <div class="hero" id="rdHero">迎春 · 第壹气</div>
       <div class="rule"></div>
@@ -392,23 +397,23 @@ footer{
     </div>
   </section>
 
-  <!-- 夏秋冬：未启之卷 -->
+  <!-- 夏秋冬：历法已入盘，卡面未启 -->
   <section class="season-scroll" id="seasonSummer">
     <div class="season-vertical"><div class="season-char">夏</div><div class="season-mark">未启</div><div class="season-verse">萬物並秀</div></div>
-    <div class="season-body"><div class="season-lead"><h2>夏之六气</h2><span>立夏 — 大暑</span></div><div class="sealed"><i>封</i>六气尚未定样，待续</div></div>
+    <div class="season-body"><div class="season-lead"><h2>夏之六气</h2><span>立夏 · 小满 · 芒种 · 夏至 · 小暑 · 大暑</span></div><div class="sealed"><i>封</i>历法已入玉衡盘，器象卡面尚未定样</div></div>
   </section>
   <section class="season-scroll" id="seasonAutumn">
     <div class="season-vertical"><div class="season-char">秋</div><div class="season-mark">未启</div><div class="season-verse">涼風至</div></div>
-    <div class="season-body"><div class="season-lead"><h2>秋之六气</h2><span>立秋 — 霜降</span></div><div class="sealed"><i>封</i>六气尚未定样，待续</div></div>
+    <div class="season-body"><div class="season-lead"><h2>秋之六气</h2><span>立秋 · 处暑 · 白露 · 秋分 · 寒露 · 霜降</span></div><div class="sealed"><i>封</i>历法已入玉衡盘，器象卡面尚未定样</div></div>
   </section>
   <section class="season-scroll" id="seasonWinter">
     <div class="season-vertical"><div class="season-char">冬</div><div class="season-mark">未启</div><div class="season-verse">天地閉藏</div></div>
-    <div class="season-body"><div class="season-lead"><h2>冬之六气</h2><span>立冬 — 大寒</span></div><div class="sealed"><i>封</i>六气尚未定样，待续</div></div>
+    <div class="season-body"><div class="season-lead"><h2>冬之六气</h2><span>立冬 · 小雪 · 大雪 · 冬至 · 小寒 · 大寒</span></div><div class="sealed"><i>封</i>历法已入玉衡盘，器象卡面尚未定样</div></div>
   </section>
 
   <footer>
     <span>节气玉衡 · 2027 丁未 · 观象授时与器物护符</span>
-    <span>星位连线依真星表，卡面分区为避让版面</span>
+    <span>北斗七星依 HYG J2000 真星表与《仪象考成》连线，斗柄指向依昏时建月历法口径</span>
   </footer>
 </div>
 
@@ -420,10 +425,31 @@ footer{
   const $ = id => document.getElementById(id);
   const CN = ["壹","贰","叁","肆","伍","陆","柒","捌","玖","拾","拾壹","拾贰","拾叁","拾肆","拾伍","拾陆","拾柒","拾捌","拾玖","贰拾","贰拾壹","贰拾贰","贰拾叁","贰拾肆"];
   const QIZI = ["艮","寅","甲","卯","乙","辰","巽","巳","丙","午","丁","未","坤","申","庚","酉","辛","戌","乾","亥","壬","子","癸","丑"];
-  const POLAR = ["东北","东北偏东","东","正东","东","东南偏东","东南","东南偏南","南","正南","南","西南偏南","西南","西南偏西","西","正西","西","西北偏西","西北","西北偏北","北","正北","北","东北偏北"];
+const TERMS = [{"term":"立春","hero":"迎春","index":"01","date":"2027.02.04","qizi":"艮","step":"初之气","main_qi":"厥阴风木","guest_qi":"厥阴风木","axes":[27,68,52],"axis_basis":["昼短渐长","风木同气","草木晚荣"],"richi":"女","hun":"胃","dan":"氐","dou":"艮·东北"},{"term":"雨水","hero":"晶雨","index":"02","date":"2027.02.19","qizi":"寅","step":"初之气","main_qi":"厥阴风木","guest_qi":"厥阴风木","axes":[33,70,56],"axis_basis":["昼渐长","风木同气","萌动偏迟"],"richi":"危","hun":"毕","dan":"房","dou":"寅·东北偏东"},{"term":"惊蛰","hero":"蛰雷","index":"03","date":"2027.03.06","qizi":"甲","step":"初之气","main_qi":"厥阴风木","guest_qi":"厥阴风木","axes":[41,76,64],"axis_basis":["昼夜趋均","风木同气","蛰虫始振"],"richi":"室","hun":"参","dan":"尾","dou":"甲·东"},{"term":"春分","hero":"均璧","index":"04","date":"2027.03.21","qizi":"卯","step":"初之气","main_qi":"厥阴风木","guest_qi":"厥阴风木","axes":[50,66,72],"axis_basis":["昼夜均","气交平","生发渐起"],"richi":"室","hun":"井","dan":"尾","dou":"卯·正东"},{"term":"清明","hero":"澄明","index":"05","date":"2027.04.05","qizi":"乙","step":"二之气","main_qi":"少阴君火","guest_qi":"少阴君火","axes":[58,72,78],"axis_basis":["昼长夜短","君火同气","气清景明"],"richi":"奎","hun":"井","dan":"箕","dou":"乙·东"},{"term":"谷雨","hero":"雨谷","index":"06","date":"2027.04.20","qizi":"辰","step":"二之气","main_qi":"少阴君火","guest_qi":"少阴君火","axes":[66,78,84],"axis_basis":["昼更长了","君火同气","雨湿相蒸"],"richi":"娄","hun":"柳","dan":"斗","dou":"辰·东南偏东"},{"term":"立夏","hero":"荷风","index":"07","date":"2027.05.06","qizi":"巽","step":"二之气","main_qi":"少阴君火","guest_qi":"少阴君火","axes":[75,82,86],"axis_basis":["昼长","君火同气","湿盛易长"],"richi":"胃","hun":"张","dan":"斗","dou":"巽·东南"},{"term":"小满","hero":"麦满","index":"08","date":"2027.05.21","qizi":"巳","step":"二之气","main_qi":"少阴君火","guest_qi":"少阴君火","axes":[84,86,90],"axis_basis":["近昼极","火复偏热","麦粒渐满"],"richi":"昴","hun":"翼","dan":"牛","dou":"巳·东南偏南"},{"term":"芒种","hero":"芒谷","index":"09","date":"2027.06.06","qizi":"丙","step":"三之气","main_qi":"少阳相火","guest_qi":"太阴湿土","axes":[92,90,93],"axis_basis":["昼长","湿土加临","湿热催熟"],"richi":"毕","hun":"轸","dan":"虚","dou":"丙·南"},{"term":"夏至","hero":"栀日","index":"10","date":"2027.06.21","qizi":"午","step":"三之气","main_qi":"少阳相火","guest_qi":"太阴湿土","axes":[99,96,95],"axis_basis":["昼最长","湿土司天","湿蒸物盛"],"richi":"参","hun":"角","dan":"危","dou":"午·正南"},{"term":"小暑","hero":"茉风","index":"11","date":"2027.07.07","qizi":"丁","step":"三之气","main_qi":"少阳相火","guest_qi":"太阴湿土","axes":[92,98,96],"axis_basis":["昼渐短","湿土司天","溽暑最盛"],"richi":"井","hun":"氐","dan":"室","dou":"丁·南"},{"term":"大暑","hero":"葵暑","index":"12","date":"2027.07.23","qizi":"未","step":"三之气","main_qi":"少阳相火","guest_qi":"太阴湿土","axes":[84,97,94],"axis_basis":["暑极","湿土司天","湿热交蒸"],"richi":"井","hun":"氐","dan":"壁","dou":"未·西南偏南"},{"term":"立秋","hero":"梧凉","index":"13","date":"2027.08.08","qizi":"坤","step":"四之气","main_qi":"太阴湿土","guest_qi":"少阳相火","axes":[75,86,88],"axis_basis":["暑未退","相火加临","梧叶知秋"],"richi":"柳","hun":"心","dan":"娄","dou":"坤·西南"},{"term":"处暑","hero":"歇暑","index":"14","date":"2027.08.23","qizi":"申","step":"四之气","main_qi":"太阴湿土","guest_qi":"少阳相火","axes":[66,82,82],"axis_basis":["昼渐短","蒸湿为热","余暑渐收"],"richi":"张","hun":"尾","dan":"胃","dou":"申·西南偏西"},{"term":"白露","hero":"芦露","index":"15","date":"2027.09.08","qizi":"庚","step":"四之气","main_qi":"太阴湿土","guest_qi":"少阳相火","axes":[58,76,72],"axis_basis":["昼夜趋均","夜凉露凝","燥气早见"],"richi":"翼","hun":"箕","dan":"昴","dou":"庚·西"},{"term":"秋分","hero":"桂月","index":"16","date":"2027.09.23","qizi":"酉","step":"四之气","main_qi":"太阴湿土","guest_qi":"少阳相火","axes":[50,68,64],"axis_basis":["昼夜均","燥金将临","金气肃杀"],"richi":"翼","hun":"斗","dan":"毕","dou":"酉·正西"},{"term":"寒露","hero":"菊露","index":"17","date":"2027.10.08","qizi":"辛","step":"五之气","main_qi":"阳明燥金","guest_qi":"阳明燥金","axes":[41,78,54],"axis_basis":["昼短","金胜肃杀","草木早枯"],"richi":"轸","hun":"斗","dan":"井","dou":"辛·西"},{"term":"霜降","hero":"枫霜","index":"18","date":"2027.10.23","qizi":"戌","step":"五之气","main_qi":"阳明燥金","guest_qi":"阳明燥金","axes":[33,84,44],"axis_basis":["昼更短","燥气大行","枫霜肃杀"],"richi":"角","hun":"斗","dan":"井","dou":"戌·西北偏西"},{"term":"立冬","hero":"杏冰","index":"19","date":"2027.11.07","qizi":"乾","step":"五之气","main_qi":"阳明燥金","guest_qi":"阳明燥金","axes":[27,82,34],"axis_basis":["昼短","寒燥并行","闭藏渐起"],"richi":"氐","hun":"女","dan":"柳","dou":"乾·西北"},{"term":"小雪","hero":"茶雪","index":"20","date":"2027.11.22","qizi":"亥","step":"五之气","main_qi":"阳明燥金","guest_qi":"阳明燥金","axes":[20,80,26],"axis_basis":["昼极短","寒气早至","封藏渐深"],"richi":"房","hun":"虚","dan":"张","dou":"亥·西北偏北"},{"term":"大雪","hero":"腊雪","index":"21","date":"2027.12.07","qizi":"壬","step":"终之气","main_qi":"太阳寒水","guest_qi":"太阳寒水","axes":[15,88,20],"axis_basis":["昼短","寒水同气","万物封藏"],"richi":"尾","hun":"危","dan":"翼","dou":"壬·北"},{"term":"冬至","hero":"水阳","index":"22","date":"2027.12.22","qizi":"子","step":"终之气","main_qi":"太阳寒水","guest_qi":"太阳寒水","axes":[12,94,15],"axis_basis":["昼最短","二寒叠加","一阳初动"],"richi":"箕","hun":"室","dan":"轸","dou":"子·正北"},{"term":"小寒","hero":"南风","index":"23","date":"2028.01.05","qizi":"癸","step":"终之气","main_qi":"太阳寒水","guest_qi":"太阳寒水","axes":[15,93,13],"axis_basis":["昼渐长","寒水同气","寒湿凝敛"],"richi":"斗","hun":"奎","dan":"角","dou":"癸·北"},{"term":"大寒","hero":"松冰","index":"24","date":"2028.01.20","qizi":"丑","step":"终之气","main_qi":"太阳寒水","guest_qi":"太阳寒水","axes":[20,91,12],"axis_basis":["昼渐长","寒气持久","封藏待春"],"richi":"牛","hun":"娄","dan":"亢","dou":"丑·东北偏北"}];
   const dial = $("dial"), grid = $("springGrid"), slots = [];
-  let angle = 0, active = -1, dialIndex = 0, tour = false, tourRAF = 0;
-  const dialLabels = [];
+  const dialQiLabels = [], dialTermLabels = [];
+  let angle = 45, active = -1, dialIndex = 0, tour = false, tourRAF = 0;
+
+  /* 真实北斗七星：连线取自 Stellarium《仪象考成》中国星官「北斗」
+     [54061 天枢, 53910 天璇, 58001 天玑, 59774 天权, 62956 玉衡, 65378 开阳, 67301 摇光]；
+     赤经赤纬、视星等、B-V 星色取自 HYG J2000 星表，按北天极方位等距投影，
+     旋至斗柄（天权→摇光）朝正上，缩放使斗柄长 119px；天权置于 (300,326) 避开北天极标记。 */
+  const DIPPER = [
+    {name:"天枢", hip:54061, x:26.7,  y:76.1,   mag:1.81, bv:1.061, lx:30,  ly:10},
+    {name:"天璇", hip:53910, x:-14.0, y:79.8,   mag:2.34, bv:0.033, lx:-42, ly:10},
+    {name:"天玑", hip:58001, x:-30.3, y:18.4,   mag:2.41, bv:0.044, lx:-44, ly:4},
+    {name:"天权", hip:59774, x:0,     y:0,      mag:3.32, bv:0.077, lx:-18, ly:16},
+    {name:"玉衡", hip:62956, x:7.4,   y:-43.0,  mag:1.76, bv:-0.022,lx:18,  ly:4},
+    {name:"开阳", hip:65378, x:17.3,  y:-76.7,  mag:2.23, bv:0.057, lx:24,  ly:2},
+    {name:"摇光", hip:67301, x:0,     y:-125.7, mag:1.85, bv:-0.099,lx:-42, ly:-4}
+  ];
+  function starColor(bv){
+    if(bv > 0.8) return "#e7b98a";
+    if(bv > 0.25) return "#f0e3c8";
+    if(bv > -0.05) return "#f6f5ee";
+    return "#d9e6f4";
+  }
+  function starRadius(mag){ return 2.4 + (3.5 - mag) * 1.25; }
 
   function svg(tag, attrs, parent){
     const e = document.createElementNS(NS, tag);
@@ -439,76 +465,89 @@ footer{
     const p0 = pt(300, 300, r, a0), p1 = pt(300, 300, r, a1);
     return `M ${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A ${r} ${r} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`;
   }
+  function azOf(i){ return (45 + i * 15) % 360; }
 
-  /* 玉衡盘：四季弧带 + 24 气刻度与气字 + 北斗七星 + 固定衡位 */
+  /* 固定方位盘：上北(0°) 右东(90°) 下南(180°) 左西(270°)
+     24 山气字与 24 节气按真实方位重合：立春艮东北、春分卯正东、
+     夏至午正南、秋分酉正西、冬至子正北；旋转层仅北斗七星 */
   function buildDial(){
-    const rot = svg("g", {id:"dialRot"}, dial);
-    svg("circle", {cx:300, cy:300, r:286, fill:"none", stroke:"rgba(30,37,40,.18)", "stroke-width":1}, rot);
-    svg("circle", {cx:300, cy:300, r:278, fill:"none", stroke:"rgba(30,37,40,.08)", "stroke-width":1}, rot);
-    svg("circle", {cx:300, cy:300, r:206, fill:"none", stroke:"rgba(30,37,40,.14)", "stroke-width":1}, rot);
-    svg("circle", {cx:300, cy:300, r:142, fill:"none", stroke:"rgba(70,105,94,.22)", "stroke-width":1, "stroke-dasharray":"2 5"}, rot);
+    svg("circle",{cx:300,cy:300,r:258,fill:"none",stroke:"rgba(30,37,40,.16)","stroke-width":1},dial);
+    svg("circle",{cx:300,cy:300,r:250,fill:"none",stroke:"rgba(30,37,40,.08)","stroke-width":1},dial);
+    svg("circle",{cx:300,cy:300,r:176,fill:"none",stroke:"rgba(30,37,40,.13)","stroke-width":1},dial);
+    svg("circle",{cx:300,cy:300,r:160,fill:"none",stroke:"rgba(70,105,94,.20)","stroke-width":1,"stroke-dasharray":"2 5"},dial);
 
     const bands = [
-      [0,90,"rgba(70,105,94,.72)",4],
-      [90,180,"rgba(166,60,46,.24)",2],
-      [180,270,"rgba(150,124,72,.24)",2],
-      [270,360,"rgba(64,92,126,.24)",2]
+      [45,135,"rgba(70,105,94,.72)",4],
+      [135,225,"rgba(166,60,46,.24)",2.5],
+      [225,315,"rgba(150,124,72,.24)",2.5],
+      [315,405,"rgba(64,92,126,.24)",2.5]
     ];
-    bands.forEach(([a0,a1,c,w]) => svg("path",{d:arc(268,a0,a1),class:"dial-band",stroke:c,"stroke-width":w},rot));
+    bands.forEach(([a0,a1,c,w]) => svg("path",{d:arc(266,a0,a1),class:"dial-band",stroke:c,"stroke-width":w},dial));
+
+    [["北","冬",0],["东","春",90],["南","夏",180],["西","秋",270]].forEach(([ch,s,a])=>{
+      const p = pt(300,300,286,a);
+      const t = svg("text",{x:p[0].toFixed(2),y:p[1].toFixed(2),class:"dial-cardinal",
+        "text-anchor":"middle","dominant-baseline":"central"},dial);
+      const l1 = svg("tspan",{x:p[0].toFixed(2),dy:"-7"},t); l1.textContent = ch;
+      const l2 = svg("tspan",{x:p[0].toFixed(2),dy:"17",class:"dial-pole","font-size":13},t); l2.textContent = s;
+    });
 
     for(let i=0;i<24;i++){
-      const deg = i * 15;
-      const isSpring = i < 6;
-      const p0 = pt(300,300,262,deg), p1 = pt(300,300, isSpring ? 245 : 250, deg);
+      const a = azOf(i), isSpring = i < 6;
+      const p0 = pt(300,300,250,a), p1 = pt(300,300,isSpring?239:243,a);
       svg("line",{x1:p0[0],y1:p0[1],x2:p1[0],y2:p1[1],
-        class:"dial-tick " + (isSpring ? "spring" : (i%6===0 ? "major":""))},rot);
-      const tp = pt(300,300,226,deg);
-      const t = svg("text",{x:tp[0].toFixed(2),y:tp[1].toFixed(2),class:"dial-qi " + (isSpring?"spring":""),
-        "text-anchor":"middle","dominant-baseline":"central"},rot);
-      t.textContent = QIZI[i];
-      t.dataset.i = i;
-      dialLabels.push({el:t, x:+tp[0].toFixed(2), y:+tp[1].toFixed(2)});
-      t.addEventListener("click", e => { if(e.detail === 0){ e.stopPropagation(); selectTerm(i, true); } });
+        class:"dial-tick " + (isSpring?"spring":(i%6===0?"major":""))},dial);
+      const tp = pt(300,300,230,a);
+      const t = svg("text",{x:tp[0].toFixed(2),y:tp[1].toFixed(2),
+        class:"dial-term " + (isSpring?"spring":""),"text-anchor":"middle","dominant-baseline":"central"},dial);
+      t.textContent = TERMS[i].term; t.dataset.i = i;
+      dialTermLabels.push(t);
+      const qp = pt(300,300,192,a);
+      const q = svg("text",{x:qp[0].toFixed(2),y:qp[1].toFixed(2),
+        class:"dial-qi " + (isSpring?"spring":""),"text-anchor":"middle","dominant-baseline":"central"},dial);
+      q.textContent = QIZI[i]; q.dataset.i = i;
+      dialQiLabels.push(q);
     }
 
-    /* 内圈：北斗七星与斗柄示意，落在中心圆与气字环之间 */
-    const big = [[170,175],[190,205],[222,212],[238,188],[264,164],[286,142],[312,126]];
-    svg("polyline",{points:big.map(p=>p.join(",")).join(" "),class:"dial-ghost"},rot);
-    big.forEach(([x,y],k)=>svg("circle",{cx:x,cy:y,r:k===4?4:3.1,class:"dial-star"},rot));
-    svg("circle",{id:"dialDouStar",cx:312,cy:126,r:4.5,fill:"var(--cinnabar)"},rot);
-    svg("circle",{cx:312,cy:126,r:9,fill:"none",stroke:"rgba(166,60,46,.45)","stroke-width":1},rot);
+    /* 旋转层：真实北斗七星与斗柄朱砂指引线 */
+    const dip = svg("g",{id:"dipper"},dial);
+    const baseX = 300, baseY = 340;
+    const xy = DIPPER.map(s => [baseX + s.x, baseY + s.y]);
+    svg("polyline",{points:xy.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" "),class:"dial-dipper-line"},dip);
+    const alkaid = xy[6];
+    svg("line",{x1:alkaid[0],y1:alkaid[1],x2:300,y2:108,class:"dial-dipper-ray"},dip);
+    svg("path",{d:"M 300 102 L 295 111 L 305 111 Z",fill:"var(--cinnabar)"},dip);
+    DIPPER.forEach((s,k)=>{
+      const [x,y] = xy[k], r = starRadius(s.mag), col = starColor(s.bv);
+      svg("circle",{cx:x,cy:y,r:(r+3.2).toFixed(1),fill:col,opacity:.18},dip);
+      svg("circle",{cx:x,cy:y,r:r.toFixed(1),fill:col,stroke:"rgba(30,37,40,.35)","stroke-width":.6},dip);
+      if(k === 6) svg("circle",{cx:x,cy:y,r:(r+4).toFixed(1),fill:"none",stroke:"rgba(166,60,46,.65)","stroke-width":1},dip);
+      const lb = svg("text",{x:(x+s.lx).toFixed(1),y:(y+s.ly).toFixed(1),class:"dial-star-label"},dip);
+      lb.textContent = s.name;
+    });
 
-    /* 中心固定读数与衡位指针：不随盘旋转 */
-    const fixed = svg("g",{},dial);
-    svg("circle",{cx:300,cy:300,r:96,fill:"var(--paper)",stroke:"rgba(30,37,40,.14)"},fixed);
-    svg("circle",{cx:300,cy:300,r:90,fill:"none",stroke:"rgba(70,105,94,.22)","stroke-width":1},fixed);
-    svg("path",{d:"M 300 18 L 292 2 L 308 2 Z",class:"dial-needle"},dial);
-    svg("line",{x1:300,y1:2,x2:300,y2:18,stroke:"var(--cinnabar)","stroke-width":1.5},dial);
-    const cq = svg("text",{id:"dialQi",x:300,y:294,class:"dial-center-qi","text-anchor":"middle","dominant-baseline":"central"},fixed);
-    const cn = svg("text",{id:"dialName",x:300,y:348,class:"dial-center-name","text-anchor":"middle"},fixed);
-    const dn = svg("text",{id:"dialDou",x:300,y:380,class:"dial-dou-note","text-anchor":"middle"},fixed);
-    cq.textContent = "艮"; cn.textContent = "立春"; dn.textContent = "斗柄指艮";
+    /* 北天极标记：不随斗柄旋转 */
+    svg("circle",{cx:300,cy:300,r:9,fill:"var(--paper)",stroke:"rgba(30,37,40,.28)","stroke-width":1},dial);
+    svg("circle",{cx:300,cy:300,r:2.2,fill:"var(--ink)"},dial);
+    const pole = svg("text",{x:300,y:282,class:"dial-pole","text-anchor":"middle"},dial);
+    pole.textContent = "北天极";
   }
 
-  /* 统一旋转：仅用 SVG transform 属性绕 (300,300) 旋转，缓动/惯性/吸附全部由 JS 驱动 */
+  /* 旋转统一由 SVG transform 属性绕 (300,300) 驱动，缓动/惯性/吸附全部由 JS 计算 */
   let dialAnim = 0;
   function cancelDialAnim(){
     if(dialAnim){ cancelAnimationFrame(dialAnim); dialAnim = 0; }
   }
   function shortest(a){ return ((a + 540) % 360) - 180; }
-  function setDialAngle(deg){
-    angle = deg;
-    const w = Math.abs(deg) > 3600 ? deg % 360 : deg;
-    $("dialRot").setAttribute("transform", `rotate(${w} 300 300)`);
-    dialLabels.forEach(o => o.el.setAttribute("transform", `rotate(${-w} ${o.x} ${o.y})`));
-    const idx = ((Math.round(-deg / 15) % 24) + 24) % 24;
+  function setDialAngle(az){
+    angle = az;
+    const w = Math.abs(az) > 3600 ? az % 360 : az;
+    $("dipper").setAttribute("transform", `rotate(${w} 300 300)`);
+    const idx = ((Math.round((az - 45) / 15) % 24) + 24) % 24;
     dialIndex = idx;
-    dialLabels.forEach((o,i)=>o.el.classList.toggle("at-needle", i === idx));
-    const c = CARDS[idx];
-    $("dialQi").textContent = c ? c.qizi : QIZI[idx];
-    $("dialName").textContent = c ? c.term : (idx < 6 ? "春" : idx < 12 ? "夏" : idx < 18 ? "秋" : "冬");
-    $("dialDou").textContent = "斗柄指" + QIZI[idx];
-    if(c) renderReadout(c);
+    dialQiLabels.forEach((el,i)=>el.classList.toggle("at-needle", i===idx));
+    dialTermLabels.forEach((el,i)=>el.classList.toggle("at-needle", i===idx));
+    renderReadout(TERMS[idx]);
   }
   function animateDialTo(target, dur = 760){
     cancelDialAnim();
@@ -531,19 +570,19 @@ footer{
     $("rdDate").textContent = c.date;
     $("rdStep").textContent = c.step;
     $("rdQi").textContent = c.main_qi + " × " + c.guest_qi;
-    $("rdStar").textContent = "昏中" + c.hun + " · 旦中" + c.dan;
-    $("rdDou").textContent = c.qizi + " · " + c.dou.split("·")[1];
+    $("rdStar").textContent = "日躔" + c.richi + " · 昏中" + c.hun + " · 旦中" + c.dan;
+    $("rdDou").textContent = c.dou;
     $("rdAxes").innerHTML = ["晷光","气盛","物候"].map((k,i)=>
       `<span>${k}<b>${c.axes[i]}</b></span>`).join("");
-    $("sunShadow").style.transform = `translateX(${(parseInt(c.index,10)-1)/5*62 - 18}vw)`;
+    $("sunShadow").style.transform = `translateX(${(parseInt(c.index,10)-1)/23*62 - 18}vw)`;
   }
 
   function selectTerm(i, fromDial){
-    animateDialTo(-i * 15, 760);
+    animateDialTo(azOf(i), 760);
     if(!fromDial && i < CARDS.length) locateCard(i);
   }
 
-  /* 表盘式拖拽：按指针相对圆心的角度拨盘，而非水平位移；松手后惯性 + 吸附 15° 刻度 */
+  /* 拨动北斗：按指针相对北天极的方位角增量旋转，松手惯性 + 吸附 24 气方位 */
   let drag = null, vx = 0;
   function pointerDeg(e){
     const r = dial.getBoundingClientRect();
@@ -557,8 +596,8 @@ footer{
   }
   dial.addEventListener("pointerdown", e => {
     const r = dial.getBoundingClientRect();
-    const dist = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) / r.width * 600;
-    if(dist < 104) return; // 中心固定读数区不拨盘，避免小半径角度跳变
+    const dist = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) / r.width * 672;
+    if(dist < 14) return; // 北天极小标记区不拨盘
     stopTour();
     cancelDialAnim();
     drag = {last:pointerDeg(e), moved:false, lastT:performance.now(),
@@ -575,7 +614,7 @@ footer{
     drag.last = p; drag.lastT = now;
     if(Math.abs(d) < 0.02) return;
     drag.moved = true;
-    const inst = dt > 120 ? 0 : d / Math.max(8, dt); // 停顿后清零，避免残留惯性
+    const inst = dt > 120 ? 0 : d / Math.max(8, dt);
     vx = vx * 0.55 + inst * 0.45;
     setDialAngle(angle + d);
   });
@@ -586,10 +625,9 @@ footer{
     dial.classList.remove("dragging");
     if(moved){
       const inertia = Math.max(-48, Math.min(48, vx * 140));
-      const snap = Math.round((angle + inertia) / 15) * 15;
+      const snap = 45 + Math.round((angle + inertia - 45) / 15) * 15;
       animateDialTo(snap, 620);
     } else if(qi >= 0){
-      // 指针捕获后 click 不会派发到气字本身，这里直接处理点选
       selectTerm(qi, true);
     }
   }
@@ -619,7 +657,7 @@ footer{
     const step = now => {
       if(!tour) return;
       const dt = Math.min(60, now - last); last = now;
-      setDialAngle(angle - dt * 0.014);
+      setDialAngle(angle + dt * 0.014);
       tourRAF = requestAnimationFrame(step);
     };
     tourRAF = requestAnimationFrame(step);
@@ -638,7 +676,8 @@ footer{
       ${Y.sixSteps.map((s,i)=>`<li class="${i<2?"is-spring":""}">
         <em>${s[0]}</em><span>${s[1]}</span><span>${s[2]}</span><i class="dot" title="${s[3]} · ${s[4]}"></i>
       </li>`).join("")}
-    </ul>`;
+    </ul>
+    <p class="breed-note"><b>北斗与方位口径</b>：七星连线依 Stellarium《仪象考成》中国星官「北斗」（天枢 HIP 54061 至摇光 HIP 67301），星位、视星等与 B-V 星色取自 HYG J2000 真星表，按北天极方位等距投影。盘面上北下南、左西右东，二十四山与二十四节气同位；斗柄指向依《鹖冠子·环流》「斗柄东指，天下皆春；斗柄南指，天下皆夏；斗柄西指，天下皆秋；斗柄北指，天下皆冬」及《淮南子》十二月建，春分卯正东、夏至午正南、秋分酉正西、冬至子正北。此为昏时建月的历法示意，非某时刻实时天球视位置（岁差使今时黄昏实测斗柄略偏东北）；昏中／旦中宿名依《古今图书集成·释中第八》「附今时中星」。</p>`;
 
   /* 卡片与就近笺注 */
   let detail = null;
@@ -730,7 +769,7 @@ footer{
   }
 
   buildDial();
-  setDialAngle(0);
+  setDialAngle(45);
 })();
 </script>
 </body>
