@@ -92,17 +92,28 @@ body::before{
 /* 方位盘固定不动，仅真实北斗星群绕北天极（300,300）旋转；
    旋转统一由 SVG transform 属性驱动，严禁叠加 CSS transform-origin / transition */
 #dipper{will-change:transform}
-.dial-tick{stroke:var(--line);stroke-width:1}
+/* 星盘自绘成形（借 Orrery Studio 入场）：圆环描边、刻度与星点按序显影 */
+.dial-ring{animation:dialDraw 1.25s cubic-bezier(.22,1,.36,1) both}
+.dial-band{animation:dialFade 1.1s ease .15s both}
+.dial-tick{stroke:var(--line);stroke-width:1;transition:stroke .3s,stroke-width .3s}
 .dial-tick.major{stroke:var(--jade-2);stroke-width:1.6}
 .dial-tick.spring{stroke:var(--jade);stroke-width:2.2}
-.dial-qi{font-family:var(--kai);font-size:20px;fill:var(--ink-2);cursor:pointer;transition:fill .25s,font-size .25s}
+.dial-tick.near-2{stroke:var(--jade-2);stroke-width:1.8}
+.dial-tick.near-1{stroke:var(--jade);stroke-width:2.4}
+.dial-tick.at-needle{stroke:var(--cinnabar);stroke-width:2.8}
+.dial-qi{font-family:var(--kai);font-size:20px;fill:var(--ink-2);cursor:pointer;transition:fill .25s,font-size .25s,opacity .25s}
 .dial-qi.spring{fill:var(--ink)}
+.dial-qi.near-2{fill:var(--jade-2)}
+.dial-qi.near-1{fill:var(--jade);font-size:22px}
 .dial-qi:hover{fill:var(--jade);font-size:24px}
 .dial-qi.at-needle{fill:var(--cinnabar);font-size:24px}
-.dial-term{font-family:var(--kai);font-size:17px;fill:var(--ink-3);cursor:pointer;letter-spacing:.04em;transition:fill .25s,font-size .25s}
+.dial-term{font-family:var(--kai);font-size:17px;fill:var(--ink-3);cursor:pointer;letter-spacing:.04em;transition:fill .25s,font-size .25s,opacity .25s}
 .dial-term.spring{fill:var(--ink-2)}
+.dial-term.near-2{fill:var(--jade-2)}
+.dial-term.near-1{fill:var(--jade);font-size:18px}
 .dial-term:hover{fill:var(--jade);font-size:19px}
 .dial-term.at-needle{fill:var(--cinnabar);font-size:20px}
+.dial-star-dot,.dial-star-label{animation:dialFade .75s ease both}
 .dial-cardinal{font-family:var(--kai);font-size:17px;fill:var(--jade);letter-spacing:.1em;pointer-events:none}
 .dial-pole{font-family:var(--kai);font-size:11px;fill:var(--ink-3);letter-spacing:.1em;pointer-events:none}
 .dial-dipper-line{stroke:var(--ink-2);stroke-width:1.8;fill:none;opacity:.82}
@@ -236,13 +247,14 @@ body::before{
 .card-cell.active .card-caption small{color:var(--cinnabar)}
 .card-object{margin-top:4px;font-size:15px;letter-spacing:.1em;color:var(--ink-3)}
 
-/* 笺注：就近展开于该行卡片正下方，逐行显影 */
+/* 笺注：就近展开于该行卡片正下方，屏风式展开 + 逐行显影 */
 .commentary{
   grid-column:1/-1;margin:4px 0 12px;padding:34px 40px 26px;
   border-top:1.5px solid var(--jade);border-bottom:1px solid var(--line);
   background:rgba(255,255,255,.36);
   display:grid;grid-template-columns:130px 1fr;gap:36px;
-  animation:inkIn .55s ease both;
+  transform-origin:left center;
+  animation:screenOpen .6s cubic-bezier(.22,1,.36,1) both;
 }
 .cm-side{
   writing-mode:vertical-rl;text-orientation:upright;
@@ -250,9 +262,38 @@ body::before{
   padding-right:18px;justify-self:start;
 }
 .cm-main{min-width:0}
+/* 藏品档案条（借 SLOWGRAIN 标本索引） */
+.cm-archive{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--line-2);
+  font-size:14px;letter-spacing:.18em;color:var(--ink-3);
+}
+.cm-archive b{font-weight:400;color:var(--jade)}
+.cm-archive .dot{width:4px;height:4px;border-radius:50%;background:var(--cinnabar)}
+.cm-examine{
+  margin-left:auto;background:none;border:1px solid var(--line);color:var(--jade);
+  font-family:inherit;font-size:14px;letter-spacing:.16em;padding:4px 14px;cursor:pointer;
+  transition:border-color .3s,color .3s;
+}
+.cm-examine:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
 .cm-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
 .cm-head h3{font-size:30px;font-weight:400;letter-spacing:.2em;color:var(--ink)}
 .cm-head span{font-size:16px;letter-spacing:.14em;color:var(--ink-3)}
+
+/* 高清展看灯箱（借 Luminaria 藏品灯箱） */
+#lightbox{
+  position:fixed;inset:0;z-index:100;display:none;place-items:center;
+  background:rgba(18,24,26,.86);padding:32px;cursor:zoom-out;
+}
+#lightbox.open{display:grid;animation:dialFade .28s ease both}
+#lightbox img{
+  max-height:90vh;max-width:min(92vw,720px);object-fit:contain;
+  border:1px solid rgba(232,196,122,.45);box-shadow:0 24px 80px rgba(0,0,0,.55);
+}
+#lightbox .lb-cap{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  color:#e8e2d4;font-size:15px;letter-spacing:.2em;white-space:nowrap;
+}
 .cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
 .cm-block{border-top:1px solid var(--line-2);padding-top:14px;opacity:0;animation:inkIn .65s ease forwards}
 .cm-block:nth-child(1){animation-delay:.10s}
@@ -294,6 +335,9 @@ footer{
 }
 @keyframes slotIn{to{opacity:1;transform:none}}
 @keyframes inkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes screenOpen{from{opacity:0;transform:scaleX(.96) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes dialDraw{from{stroke-dashoffset:var(--circ,1620)}to{stroke-dashoffset:0}}
+@keyframes dialFade{from{opacity:0}to{opacity:1}}
 @keyframes sweep{0%{transform:translateX(-130%);opacity:0}30%{opacity:1}100%{transform:translateX(130%);opacity:0}}
 
 @media(max-width:1100px){
@@ -316,6 +360,7 @@ footer{
   .card-cell:nth-child(2n) .card-wrap{margin-top:0}
   .commentary{grid-template-columns:1fr;padding:24px 20px;gap:18px}
   .cm-side{writing-mode:horizontal-tb;border-right:none;border-bottom:1px solid var(--line-2);padding:0 0 12px}
+  .cm-examine{margin-left:0}
   .cm-grid{grid-template-columns:1fr}
   .step-list li{grid-template-columns:64px 1fr auto;gap:8px}
   .step-list li span:nth-child(2){display:none}
@@ -417,6 +462,11 @@ footer{
   </footer>
 </div>
 
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="器物护符原图展看">
+  <img id="lbImg" alt="节气器物护符原图" />
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -427,7 +477,7 @@ footer{
   const QIZI = ["艮","寅","甲","卯","乙","辰","巽","巳","丙","午","丁","未","坤","申","庚","酉","辛","戌","乾","亥","壬","子","癸","丑"];
 const TERMS = [{"term":"立春","hero":"迎春","index":"01","date":"2027.02.04","qizi":"艮","step":"初之气","main_qi":"厥阴风木","guest_qi":"厥阴风木","axes":[27,68,52],"axis_basis":["昼短渐长","风木同气","草木晚荣"],"richi":"女","hun":"胃","dan":"氐","dou":"艮·东北"},{"term":"雨水","hero":"晶雨","index":"02","date":"2027.02.19","qizi":"寅","step":"初之气","main_qi":"厥阴风木","guest_qi":"厥阴风木","axes":[33,70,56],"axis_basis":["昼渐长","风木同气","萌动偏迟"],"richi":"危","hun":"毕","dan":"房","dou":"寅·东北偏东"},{"term":"惊蛰","hero":"蛰雷","index":"03","date":"2027.03.06","qizi":"甲","step":"初之气","main_qi":"厥阴风木","guest_qi":"厥阴风木","axes":[41,76,64],"axis_basis":["昼夜趋均","风木同气","蛰虫始振"],"richi":"室","hun":"参","dan":"尾","dou":"甲·东"},{"term":"春分","hero":"均璧","index":"04","date":"2027.03.21","qizi":"卯","step":"初之气","main_qi":"厥阴风木","guest_qi":"厥阴风木","axes":[50,66,72],"axis_basis":["昼夜均","气交平","生发渐起"],"richi":"室","hun":"井","dan":"尾","dou":"卯·正东"},{"term":"清明","hero":"澄明","index":"05","date":"2027.04.05","qizi":"乙","step":"二之气","main_qi":"少阴君火","guest_qi":"少阴君火","axes":[58,72,78],"axis_basis":["昼长夜短","君火同气","气清景明"],"richi":"奎","hun":"井","dan":"箕","dou":"乙·东"},{"term":"谷雨","hero":"雨谷","index":"06","date":"2027.04.20","qizi":"辰","step":"二之气","main_qi":"少阴君火","guest_qi":"少阴君火","axes":[66,78,84],"axis_basis":["昼更长了","君火同气","雨湿相蒸"],"richi":"娄","hun":"柳","dan":"斗","dou":"辰·东南偏东"},{"term":"立夏","hero":"荷风","index":"07","date":"2027.05.06","qizi":"巽","step":"二之气","main_qi":"少阴君火","guest_qi":"少阴君火","axes":[75,82,86],"axis_basis":["昼长","君火同气","湿盛易长"],"richi":"胃","hun":"张","dan":"斗","dou":"巽·东南"},{"term":"小满","hero":"麦满","index":"08","date":"2027.05.21","qizi":"巳","step":"二之气","main_qi":"少阴君火","guest_qi":"少阴君火","axes":[84,86,90],"axis_basis":["近昼极","火复偏热","麦粒渐满"],"richi":"昴","hun":"翼","dan":"牛","dou":"巳·东南偏南"},{"term":"芒种","hero":"芒谷","index":"09","date":"2027.06.06","qizi":"丙","step":"三之气","main_qi":"少阳相火","guest_qi":"太阴湿土","axes":[92,90,93],"axis_basis":["昼长","湿土加临","湿热催熟"],"richi":"毕","hun":"轸","dan":"虚","dou":"丙·南"},{"term":"夏至","hero":"栀日","index":"10","date":"2027.06.21","qizi":"午","step":"三之气","main_qi":"少阳相火","guest_qi":"太阴湿土","axes":[99,96,95],"axis_basis":["昼最长","湿土司天","湿蒸物盛"],"richi":"参","hun":"角","dan":"危","dou":"午·正南"},{"term":"小暑","hero":"茉风","index":"11","date":"2027.07.07","qizi":"丁","step":"三之气","main_qi":"少阳相火","guest_qi":"太阴湿土","axes":[92,98,96],"axis_basis":["昼渐短","湿土司天","溽暑最盛"],"richi":"井","hun":"氐","dan":"室","dou":"丁·南"},{"term":"大暑","hero":"葵暑","index":"12","date":"2027.07.23","qizi":"未","step":"三之气","main_qi":"少阳相火","guest_qi":"太阴湿土","axes":[84,97,94],"axis_basis":["暑极","湿土司天","湿热交蒸"],"richi":"井","hun":"氐","dan":"壁","dou":"未·西南偏南"},{"term":"立秋","hero":"梧凉","index":"13","date":"2027.08.08","qizi":"坤","step":"四之气","main_qi":"太阴湿土","guest_qi":"少阳相火","axes":[75,86,88],"axis_basis":["暑未退","相火加临","梧叶知秋"],"richi":"柳","hun":"心","dan":"娄","dou":"坤·西南"},{"term":"处暑","hero":"歇暑","index":"14","date":"2027.08.23","qizi":"申","step":"四之气","main_qi":"太阴湿土","guest_qi":"少阳相火","axes":[66,82,82],"axis_basis":["昼渐短","蒸湿为热","余暑渐收"],"richi":"张","hun":"尾","dan":"胃","dou":"申·西南偏西"},{"term":"白露","hero":"芦露","index":"15","date":"2027.09.08","qizi":"庚","step":"四之气","main_qi":"太阴湿土","guest_qi":"少阳相火","axes":[58,76,72],"axis_basis":["昼夜趋均","夜凉露凝","燥气早见"],"richi":"翼","hun":"箕","dan":"昴","dou":"庚·西"},{"term":"秋分","hero":"桂月","index":"16","date":"2027.09.23","qizi":"酉","step":"四之气","main_qi":"太阴湿土","guest_qi":"少阳相火","axes":[50,68,64],"axis_basis":["昼夜均","燥金将临","金气肃杀"],"richi":"翼","hun":"斗","dan":"毕","dou":"酉·正西"},{"term":"寒露","hero":"菊露","index":"17","date":"2027.10.08","qizi":"辛","step":"五之气","main_qi":"阳明燥金","guest_qi":"阳明燥金","axes":[41,78,54],"axis_basis":["昼短","金胜肃杀","草木早枯"],"richi":"轸","hun":"斗","dan":"井","dou":"辛·西"},{"term":"霜降","hero":"枫霜","index":"18","date":"2027.10.23","qizi":"戌","step":"五之气","main_qi":"阳明燥金","guest_qi":"阳明燥金","axes":[33,84,44],"axis_basis":["昼更短","燥气大行","枫霜肃杀"],"richi":"角","hun":"斗","dan":"井","dou":"戌·西北偏西"},{"term":"立冬","hero":"杏冰","index":"19","date":"2027.11.07","qizi":"乾","step":"五之气","main_qi":"阳明燥金","guest_qi":"阳明燥金","axes":[27,82,34],"axis_basis":["昼短","寒燥并行","闭藏渐起"],"richi":"氐","hun":"女","dan":"柳","dou":"乾·西北"},{"term":"小雪","hero":"茶雪","index":"20","date":"2027.11.22","qizi":"亥","step":"五之气","main_qi":"阳明燥金","guest_qi":"阳明燥金","axes":[20,80,26],"axis_basis":["昼极短","寒气早至","封藏渐深"],"richi":"房","hun":"虚","dan":"张","dou":"亥·西北偏北"},{"term":"大雪","hero":"腊雪","index":"21","date":"2027.12.07","qizi":"壬","step":"终之气","main_qi":"太阳寒水","guest_qi":"太阳寒水","axes":[15,88,20],"axis_basis":["昼短","寒水同气","万物封藏"],"richi":"尾","hun":"危","dan":"翼","dou":"壬·北"},{"term":"冬至","hero":"水阳","index":"22","date":"2027.12.22","qizi":"子","step":"终之气","main_qi":"太阳寒水","guest_qi":"太阳寒水","axes":[12,94,15],"axis_basis":["昼最短","二寒叠加","一阳初动"],"richi":"箕","hun":"室","dan":"轸","dou":"子·正北"},{"term":"小寒","hero":"南风","index":"23","date":"2028.01.05","qizi":"癸","step":"终之气","main_qi":"太阳寒水","guest_qi":"太阳寒水","axes":[15,93,13],"axis_basis":["昼渐长","寒水同气","寒湿凝敛"],"richi":"斗","hun":"奎","dan":"角","dou":"癸·北"},{"term":"大寒","hero":"松冰","index":"24","date":"2028.01.20","qizi":"丑","step":"终之气","main_qi":"太阳寒水","guest_qi":"太阳寒水","axes":[20,91,12],"axis_basis":["昼渐长","寒气持久","封藏待春"],"richi":"牛","hun":"娄","dan":"亢","dou":"丑·东北偏北"}];
   const dial = $("dial"), grid = $("springGrid"), slots = [];
-  const dialQiLabels = [], dialTermLabels = [];
+  const dialQiLabels = [], dialTermLabels = [], tickEls = [];
   let angle = 45, active = -1, dialIndex = 0, tour = false, tourRAF = 0;
 
   /* 真实北斗七星：连线取自 Stellarium《仪象考成》中国星官「北斗」
@@ -471,10 +521,19 @@ const TERMS = [{"term":"立春","hero":"迎春","index":"01","date":"2027.02.04"
      24 山气字与 24 节气按真实方位重合：立春艮东北、春分卯正东、
      夏至午正南、秋分酉正西、冬至子正北；旋转层仅北斗七星 */
   function buildDial(){
-    svg("circle",{cx:300,cy:300,r:258,fill:"none",stroke:"rgba(30,37,40,.16)","stroke-width":1},dial);
-    svg("circle",{cx:300,cy:300,r:250,fill:"none",stroke:"rgba(30,37,40,.08)","stroke-width":1},dial);
-    svg("circle",{cx:300,cy:300,r:176,fill:"none",stroke:"rgba(30,37,40,.13)","stroke-width":1},dial);
-    svg("circle",{cx:300,cy:300,r:160,fill:"none",stroke:"rgba(70,105,94,.20)","stroke-width":1,"stroke-dasharray":"2 5"},dial);
+    const rings = [
+      [258,"rgba(30,37,40,.16)",1,""],
+      [250,"rgba(30,37,40,.08)",1,""],
+      [176,"rgba(30,37,40,.13)",1,""],
+      [160,"rgba(70,105,94,.20)",1,"2 5"]
+    ];
+    rings.forEach(([r,stroke,w,dash],k)=>{
+      const circ = (2 * Math.PI * r).toFixed(1);
+      const attrs = {cx:300,cy:300,r,fill:"none",stroke,"stroke-width":w,
+        class:dash ? "" : "dial-ring",style:`--circ:${circ}px;animation-delay:${k*110}ms`};
+      if(dash) attrs["stroke-dasharray"] = dash;
+      svg("circle",attrs,dial);
+    });
 
     const bands = [
       [45,135,"rgba(70,105,94,.72)",4],
@@ -495,16 +554,21 @@ const TERMS = [{"term":"立春","hero":"迎春","index":"01","date":"2027.02.04"
     for(let i=0;i<24;i++){
       const a = azOf(i), isSpring = i < 6;
       const p0 = pt(300,300,250,a), p1 = pt(300,300,isSpring?239:243,a);
-      svg("line",{x1:p0[0],y1:p0[1],x2:p1[0],y2:p1[1],
-        class:"dial-tick " + (isSpring?"spring":(i%6===0?"major":""))},dial);
+      const delay = (350 + i * 26) + "ms";
+      const tk = svg("line",{x1:p0[0],y1:p0[1],x2:p1[0],y2:p1[1],
+        class:"dial-tick " + (isSpring?"spring":(i%6===0?"major":"")),
+        style:"animation:dialFade .5s ease " + delay + " both"},dial);
+      tickEls.push(tk);
       const tp = pt(300,300,230,a);
       const t = svg("text",{x:tp[0].toFixed(2),y:tp[1].toFixed(2),
-        class:"dial-term " + (isSpring?"spring":""),"text-anchor":"middle","dominant-baseline":"central"},dial);
+        class:"dial-term " + (isSpring?"spring":""),"text-anchor":"middle","dominant-baseline":"central",
+        style:"animation:dialFade .5s ease " + delay + " both"},dial);
       t.textContent = TERMS[i].term; t.dataset.i = i;
       dialTermLabels.push(t);
       const qp = pt(300,300,192,a);
       const q = svg("text",{x:qp[0].toFixed(2),y:qp[1].toFixed(2),
-        class:"dial-qi " + (isSpring?"spring":""),"text-anchor":"middle","dominant-baseline":"central"},dial);
+        class:"dial-qi " + (isSpring?"spring":""),"text-anchor":"middle","dominant-baseline":"central",
+        style:"animation:dialFade .5s ease " + delay + " both"},dial);
       q.textContent = QIZI[i]; q.dataset.i = i;
       dialQiLabels.push(q);
     }
@@ -519,10 +583,14 @@ const TERMS = [{"term":"立春","hero":"迎春","index":"01","date":"2027.02.04"
     svg("path",{d:"M 300 102 L 295 111 L 305 111 Z",fill:"var(--cinnabar)"},dip);
     DIPPER.forEach((s,k)=>{
       const [x,y] = xy[k], r = starRadius(s.mag), col = starColor(s.bv);
+      const d = (980 + k * 105) + "ms";
       svg("circle",{cx:x,cy:y,r:(r+3.2).toFixed(1),fill:col,opacity:.18},dip);
-      svg("circle",{cx:x,cy:y,r:r.toFixed(1),fill:col,stroke:"rgba(30,37,40,.35)","stroke-width":.6},dip);
-      if(k === 6) svg("circle",{cx:x,cy:y,r:(r+4).toFixed(1),fill:"none",stroke:"rgba(166,60,46,.65)","stroke-width":1},dip);
-      const lb = svg("text",{x:(x+s.lx).toFixed(1),y:(y+s.ly).toFixed(1),class:"dial-star-label"},dip);
+      svg("circle",{cx:x,cy:y,r:r.toFixed(1),fill:col,stroke:"rgba(30,37,40,.35)","stroke-width":.6,
+        class:"dial-star-dot",style:"animation-delay:" + d},dip);
+      if(k === 6) svg("circle",{cx:x,cy:y,r:(r+4).toFixed(1),fill:"none",stroke:"rgba(166,60,46,.65)","stroke-width":1,
+        class:"dial-star-dot",style:"animation-delay:" + d},dip);
+      const lb = svg("text",{x:(x+s.lx).toFixed(1),y:(y+s.ly).toFixed(1),
+        class:"dial-star-label",style:"animation-delay:" + d},dip);
       lb.textContent = s.name;
     });
 
@@ -539,14 +607,26 @@ const TERMS = [{"term":"立春","hero":"迎春","index":"01","date":"2027.02.04"
     if(dialAnim){ cancelAnimationFrame(dialAnim); dialAnim = 0; }
   }
   function shortest(a){ return ((a + 540) % 360) - 180; }
+  /* 环形刻度按角距渐亮（借 Wheel Selector）：衡位朱砂，±15° 苍玉，±30° 次亮 */
+  let lastProxIdx = -99;
+  function updateProximity(idx){
+    if(lastProxIdx === idx) return;
+    lastProxIdx = idx;
+    const dist = i => Math.min(Math.abs(i - idx), 24 - Math.abs(i - idx));
+    [tickEls, dialTermLabels, dialQiLabels].forEach(arr=>arr.forEach((el,i)=>{
+      const d = dist(i);
+      el.classList.toggle("at-needle", d === 0);
+      el.classList.toggle("near-1", d === 1);
+      el.classList.toggle("near-2", d === 2);
+    }));
+  }
   function setDialAngle(az){
     angle = az;
     const w = Math.abs(az) > 3600 ? az % 360 : az;
     $("dipper").setAttribute("transform", `rotate(${w} 300 300)`);
     const idx = ((Math.round((az - 45) / 15) % 24) + 24) % 24;
     dialIndex = idx;
-    dialQiLabels.forEach((el,i)=>el.classList.toggle("at-needle", i===idx));
-    dialTermLabels.forEach((el,i)=>el.classList.toggle("at-needle", i===idx));
+    updateProximity(idx);
     renderReadout(TERMS[idx]);
   }
   function animateDialTo(target, dur = 760){
@@ -693,6 +773,11 @@ const TERMS = [{"term":"立春","hero":"迎春","index":"01","date":"2027.02.04"
     d.innerHTML = `
       <div class="cm-side">气义笺注</div>
       <div class="cm-main">
+        <div class="cm-archive">
+          <b>藏品档</b><i class="dot"></i><span>丁未歲次 · 第${CN[parseInt(c.index,10)-1]}氣</span>
+          <i class="dot"></i><span>${c.qizi} · ${c.term}${c.hero}</span>
+          <button class="cm-examine" type="button" data-src="${c.img.single}" data-cap="${c.term} · ${c.hero}｜全信息器象面">展看原图</button>
+        </div>
         <div class="cm-head"><h3>${c.term} · ${c.hero}</h3>
           <span>第${CN[parseInt(c.index,10)-1]}气 / 24 · ${c.date} · ${c.en}</span></div>
         <div class="cm-grid">
@@ -767,6 +852,19 @@ const TERMS = [{"term":"立春","hero":"迎春","index":"01","date":"2027.02.04"
     $("annualNote").innerHTML = `<button class="text-btn" type="button">个人年度运势 →</button>`;
     $("annualNote").querySelector("button").addEventListener("click", openAnnual);
   }
+
+  /* 高清展看灯箱：事件委托，笺注重建后仍有效 */
+  const lb = $("lightbox");
+  grid.addEventListener("click", e=>{
+    const btn = e.target.closest(".cm-examine");
+    if(!btn) return;
+    $("lbImg").src = btn.dataset.src;
+    $("lbCap").textContent = btn.dataset.cap;
+    lb.classList.add("open");
+  });
+  function closeLightbox(){ lb.classList.remove("open"); }
+  lb.addEventListener("click", closeLightbox);
+  document.addEventListener("keydown", e=>{ if(e.key === "Escape") closeLightbox(); });
 
   buildDial();
   setDialAngle(45);
